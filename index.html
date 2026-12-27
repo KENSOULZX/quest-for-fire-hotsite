@@ -1,504 +1,1121 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quest for Fire</title>
-<meta name="description" content="Quest for Fire é um roguelike RPG de combate automático em pixel art, feito em Godot 4.8. Veja o jogo de hoje e em que ponto está o desenvolvimento.">
-<meta property="og:title" content="Quest for Fire">
-<meta property="og:description" content="Uma cidade sem luz, três heróis e um brilho para levar de volta à torre.">
-<meta property="og:image" content="https://kensoulzx.github.io/quest-for-fire-hotsite/img/fotos/cidade-3-brilhos.webp">
-<link rel="icon" href="img/brilho.png">
-<style>
-@font-face{font-family:Jersey;src:url(fontes/media.ttf);font-display:swap}
-@font-face{font-family:Legivel;src:url(fontes/legivel.ttf);font-display:swap}
-@font-face{font-family:Legivel;src:url(fontes/legivel_negrito.ttf);font-weight:700;font-display:swap}
-:root{color-scheme:dark;--noite:#15111f;--painel:#211b31;--linha:#3d3453;--osso:#efe4cc;--texto:#d3cadb;--fraco:#a79db5;--ouro:#e8bf72;--pano:#6d2f3a;--brasa:#f0683a}
-*{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-padding-top:68px;scroll-behavior:smooth}
-body{background:var(--noite);color:var(--texto);font:17px/1.6 Legivel,Verdana,sans-serif;overflow-x:clip}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--ouro)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
-h1,h2,h3,h4{font-family:Jersey,Legivel,sans-serif;font-weight:400;color:var(--osso);line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(38px,5vw,56px);margin-bottom:16px}
-h3{font-size:30px;margin-bottom:8px}
-h4{font-size:23px;color:var(--ouro);margin:22px 0 6px}
-strong{color:var(--osso)}
-p,li,dd{max-width:68ch}
-ul{padding-left:20px}
-li+li{margin-top:6px}
-section{padding:clamp(48px,7vw,96px) max(5vw,16px)}
-.dentro{max-width:1240px;margin:0 auto}
-.intro{font-size:19px;margin-bottom:32px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quest for Fire</title>
+  <meta name="description" content="Quest for Fire é um roguelike RPG de combate automático em pixel art. Leve o brilho de volta a uma cidade apagada.">
+  <meta property="og:title" content="Quest for Fire">
+  <meta property="og:description" content="Leve o brilho de volta a uma cidade apagada.">
+  <meta property="og:image" content="https://kensoulzx.github.io/quest-for-fire-hotsite/img/fotos/capa.webp">
+  <link rel="icon" href="img/brilho.png">
+  <style>
+    :root {
+      --glow: 0;
+      --bg-base: #070709;
+      --surface: rgba(20, 18, 22, 0.82);
+      --surface-warm: rgba(34, 24, 18, 0.86);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e8e4de;
+      --muted: #9e968c;
+      --amber: #f59e0b;
+      --ember: #ff7a18;
+      --gold: #fde68a;
+      --ok: #34d399;
+      --radius: 16px;
+    }
 
-.topo{position:sticky;top:0;z-index:5;background:var(--noite);border-bottom:2px solid var(--linha);padding:0 max(5vw,16px);display:flex;align-items:center;gap:24px;overflow-x:auto;scrollbar-width:none}
-.topo a{flex:none;color:var(--texto);text-decoration:none;padding:14px 0;font-size:16px}
-.topo a:hover{color:var(--ouro)}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.capa{position:relative;padding:0;background:#0b0912;overflow:hidden}
-.cena{position:relative;height:min(92svh,56.25vw);min-height:560px}
-.cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}
-.cena img.acesa{opacity:1}
-.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,18,.94) 0,rgba(11,9,18,.8) 27%,rgba(11,9,18,0) 47%)}
-.chamada{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(35vw,440px)}
-.logo{position:relative;width:min(100%,348px);margin-bottom:20px}
-.logo img{position:static;opacity:1;width:100%;height:auto;image-rendering:pixelated}
-.logo i{position:absolute;left:43.1%;top:73.2%;width:11.2%;height:22%;background:url(img/logo-fogo.png) 0 0/600% 100%;image-rendering:pixelated;animation:fogo .75s steps(6) infinite}
-@keyframes fogo{to{background-position:120% 0}}
-.chamada p{font-size:19px;color:var(--osso);margin-bottom:20px}
-.torre{position:absolute;z-index:2;right:max(5vw,16px);bottom:28px;width:min(400px,40vw);background:var(--painel);border:2px solid var(--linha);padding:16px 18px}
-.torre p{margin-bottom:12px;min-height:3.2em;font-size:16px}
-.botoes{display:flex;flex-wrap:wrap;gap:10px}
-.botao{font:22px/1 Jersey,sans-serif;min-height:46px;padding:10px 18px;border:0;background:var(--ouro);color:#241a10;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.botao:hover{background:#f7d592}
-.botao.leve{background:none;color:var(--osso);box-shadow:inset 0 0 0 2px var(--linha)}
-.botao.leve:hover{box-shadow:inset 0 0 0 2px var(--ouro)}
-.botao:disabled{background:var(--linha);color:var(--osso);cursor:default}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.hoje{background:var(--pano)}
-.hoje{color:#f0dcd5}
-.numeros{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;list-style:none;padding:0;margin:0 0 40px}
-.numeros li{margin:0;line-height:1.3}
-.numeros b{display:block;font:60px/1 Jersey,sans-serif;color:var(--osso)}
-.duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
-.duas>*+*{margin-top:0}
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
 
-.passo{display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,4vw,56px);align-items:center}
-.passo+.passo{margin-top:clamp(32px,5vw,64px)}
-.passo:nth-of-type(even)>figure{order:2}
-.passo:nth-of-type(even){grid-template-columns:5fr 7fr}
-figure img{width:100%;border:2px solid var(--linha)}
-figcaption{font-size:15px;color:var(--fraco);margin-top:8px}
+    /* Fixed ambient illumination driven by scroll progress */
+    .ambient-light {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(
+          circle at 50% 92%,
+          rgba(255, 138, 36, calc(0.06 + var(--glow) * 0.34)) 0%,
+          rgba(194, 78, 12, calc(0.03 + var(--glow) * 0.20)) 28%,
+          rgba(78, 32, 10, calc(var(--glow) * 0.14)) 55%,
+          rgba(7, 7, 9, 0) 80%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(7, 7, 9, calc(0.95 - var(--glow) * 0.18)) 0%,
+          rgba(16, 12, 10, calc(0.92 - var(--glow) * 0.22)) 100%
+        );
+      transition: background 0.15s linear;
+    }
 
-.escura{background:var(--painel)}
-.climas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 48px}
-table{width:100%;border-collapse:collapse;font-size:16px}
-.rola{overflow-x:auto}
-th{text-align:left;color:var(--ouro);font:22px/1.1 Jersey,sans-serif}
-th,td{padding:11px 16px 11px 0;border-bottom:1px solid var(--linha);vertical-align:top}
-.moradores{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;list-style:none;padding:0;margin-top:20px}
-.moradores li{display:flex;gap:16px;margin:0}
-.moradores img{width:64px;height:64px;flex:none;image-rendering:pixelated}
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
-.pose{display:flex;gap:10px;height:128px;align-items:flex-end;margin-bottom:14px}
-.boneco{display:block;flex:none;width:calc(var(--l)*var(--e)*1px);height:calc(var(--l)*var(--e)*1px);background-size:400% 100%;image-rendering:pixelated;animation:vivo .8s steps(4) infinite}
-@keyframes vivo{to{background-position:133.334% 0}}
-.classes dl{display:grid;gap:10px;font-size:16px;line-height:1.45}
-dt{color:var(--osso);font-weight:700}
-dt small{font-size:14px;font-weight:400;color:var(--fraco)}
+    /* Sticky minimal header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(9, 8, 11, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
 
-.bichos{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 10px;list-style:none;padding:0;margin:20px 0 48px}
-.bichos .boneco{max-width:none}
-.bichos li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:15px;line-height:1.25;margin:0;gap:6px}
-.chefes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
-.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px}
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-.ia{background:#2b1a24}
-footer{padding:36px max(5vw,16px);font-size:15px;color:var(--fraco);border-top:2px solid var(--linha)}
-footer p{max-width:90ch}
-footer p+p{margin-top:8px}
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      text-decoration: none;
+    }
 
-@media(max-width:900px){
-.numeros{grid-template-columns:repeat(3,1fr)}
-.classes{grid-template-columns:1fr}
-.climas{grid-template-columns:1fr 1fr}
-}
-@media(max-width:760px){
-.bichos .boneco{--e:3!important}
-.bichos{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
-.numeros b{font-size:48px;white-space:nowrap}
-.duas,.passo,.passo:nth-of-type(even),.chefes,.galeria,.moradores{grid-template-columns:1fr}
-.passo:nth-of-type(even)>figure{order:0}
-.cena{height:auto;min-height:0;display:flex;flex-direction:column}
-.cena>.fotos{position:relative;height:300px;order:1}
-.cena::after{display:none}
-.chamada,.torre{position:static;transform:none;width:auto;margin:0 max(5vw,16px)}
-.chamada{padding:28px 0 20px}
-.logo{width:240px}
-.torre{order:2;margin:0;padding-inline:max(5vw,16px);border-width:2px 0}
-}
-@media(max-width:600px){
-.pilha thead{display:none}
-.pilha tr{display:block;padding:12px 0;border-bottom:1px solid var(--linha)}
-.pilha td{display:block;border:0;padding:3px 0}
-.pilha td:first-child{color:var(--osso);font-weight:700}
-.pilha td[data-l]::before{content:attr(data-l) ": ";color:var(--ouro)}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--amber);
+      box-shadow: 0 0 calc(6px + var(--glow) * 14px) rgba(255, 158, 11, 0.9);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar { display: none; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .glow-meter {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+      transition: width 0.08s linear;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 5.5rem 1.25rem 3rem;
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 6rem;
+      opacity: 1;
+      transform: none;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff8eb 0%, #fde68a 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.08rem, 2.2vw, 1.35rem);
+      color: #c8bfb3;
+      max-width: 620px;
+      margin-bottom: 1.75rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ddd6cc;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #120d08;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(245, 158, 11, 0.42);
+    }
+
+
+    /* Section Headers */
+    .sec-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 750;
+      line-height: 1.18;
+      color: #faf5ec;
+      margin-bottom: 0.75rem;
+    }
+
+    .sec-lead {
+      color: #bdb4a7;
+      max-width: 680px;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.35rem;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff7ea;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: #cfc7bc;
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    /* Interactive tavern class selector */
+    .class-card {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      min-height: 224px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 1.35rem 1.35rem 1.45rem;
+      background: rgba(18, 16, 20, 0.88);
+    }
+
+    .class-sprite-halo {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0.06) 48%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .class-sprite {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      opacity: 0.44;
+      pointer-events: none;
+      z-index: 1;
+      transform-origin: bottom right;
+      transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .class-content {
+      position: relative;
+      z-index: 2;
+      max-width: 72%;
+    }
+
+    .class-card .card-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #fff8eb;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .class-card p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #d6cec4;
+    }
+
+    .class-card.selected {
+      border-color: rgba(245, 158, 11, 0.82);
+      background: rgba(30, 22, 16, 0.92);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.2);
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+
+    .class-card.selected .class-sprite-halo {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .class-card.selected .class-sprite {
+      opacity: 1;
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.38));
+    }
+
+    .class-card.dimmed {
+      opacity: 0.62;
+    }
+
+    .class-card.dimmed .class-sprite {
+      opacity: 0.32;
+      filter: grayscale(0.55);
+    }
+
+    .tavern-note {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: #d6c8b4;
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--amber);
+      padding: 0.65rem 0.95rem;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Finale campfire showcase */
+    .finale {
+      padding-bottom: 6.5rem;
+    }
+
+    .fire-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow: 0 20px 70px rgba(245, 158, 11, calc(0.14 + var(--glow) * 0.28));
+      margin-bottom: 1.8rem;
+      background: #0d0a09;
+    }
+
+    .fire-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+      transition: filter 0.35s ease, transform 0.5s ease;
+    }
+
+    .fire-shadow-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: background 0.65s ease, opacity 0.65s ease;
+      background: radial-gradient(
+        circle at 50% 68%,
+        rgba(8, 6, 8, 0.0) 0%,
+        rgba(8, 6, 8, 0.2) 10%,
+        rgba(7, 6, 9, 0.82) 22%,
+        rgba(5, 5, 7, 0.96) 50%
+      );
+      z-index: 1;
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.88; }
+      50% { transform: translate(-50%, -50%) scale(1.22); opacity: 1; }
+    }
+
+    .chest-glow {
+      position: absolute;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: radial-gradient(
+        circle,
+        rgba(255, 248, 214, 0.96) 0%,
+        rgba(255, 190, 82, 0.78) 22%,
+        rgba(245, 130, 24, 0.34) 48%,
+        rgba(245, 130, 24, 0) 76%
+      );
+      filter: blur(0.6px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .chest-glow.lit {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: emberPulse 2.8s ease-in-out infinite;
+    }
+
+    .chest-glow-shop {
+      left: 35%;
+      top: 45%;
+    }
+
+    .chest-glow-smith {
+      left: 65%;
+      top: 43%;
+    }
+
+    .fire-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(7, 7, 9, 0) 68%, rgba(10, 7, 5, 0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem 1.45rem;
+      pointer-events: none;
+    }
+
+    .spark-panel {
+      background: var(--surface-warm);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.45rem;
+    }
+
+    .spark-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .spark-count {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .spark-btns {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .npc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .npc-box {
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(12, 10, 11, 0.65);
+      opacity: 0.5;
+      transition: all 0.3s ease;
+    }
+
+    .npc-box.unlocked {
+      opacity: 1;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(58, 34, 14, 0.45);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.16);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 1.25rem 3.5rem;
+      font-size: 0.82rem;
+      color: #a39789;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Capa com a cena do jogo */
+    .hero {
+      max-width: none;
+      min-height: min(94vh, 56.25vw);
+      padding: 6rem max(1.25rem, calc((100vw - 1040px) / 2)) 4rem;
+      position: relative;
+      background: url(img/fotos/capa.webp) 50% 0 / cover;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(9, 7, 8, 0.95) 0%, rgba(12, 8, 7, 0.86) 34%, rgba(20, 10, 4, 0) 58%),
+        linear-gradient(0deg, #0a0809 0%, rgba(10, 8, 9, 0) 22%);
+    }
+
+    .hero-text { max-width: 430px; }
+
+    .logo {
+      position: relative;
+      width: min(100%, 348px);
+      margin-bottom: 1.4rem;
+      background: none;
+      line-height: 0;
+    }
+
+    .logo img { width: 100%; height: auto; image-rendering: pixelated; }
+
+    .logo i {
+      position: absolute;
+      left: 43.1%;
+      top: 73.2%;
+      width: 11.2%;
+      height: 22%;
+      background: url(img/logo-fogo.png) 0 0 / 600% 100%;
+      image-rendering: pixelated;
+      animation: fogo 0.75s steps(6) infinite;
+    }
+
+    @keyframes fogo { to { background-position: 120% 0; } }
+
+    .hero-sub { color: #efe6d8; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn-ghost { text-decoration: none; }
+    .hero .btn-ghost { display: inline-flex; align-items: center; background: rgba(12, 9, 8, 0.7); }
+
+    a:focus-visible, button:focus-visible, .class-card:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Números */
+    .stats {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #c2560a, #f59e0b);
+      color: #1b0f05;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    .stats b { display: block; font-size: clamp(2.2rem, 5vw, 3.3rem); line-height: 1; font-weight: 800; }
+
+    /* Fotos */
+    .shot {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .card.photo { padding: 0; overflow: hidden; }
+    .card.photo img { width: 100%; height: auto; display: block; }
+    .card.photo > div { padding: 1.1rem 1.25rem 1.3rem; }
+    .soon img { filter: grayscale(0.75) brightness(0.7); image-rendering: pixelated; }
+
+    .class-card { min-height: 250px; }
+    .class-content { max-width: 66%; }
+
+    .boneco {
+      display: block;
+      flex: none;
+      width: calc(var(--l) * var(--e) * 1px);
+      height: calc(var(--l) * var(--e) * 1px);
+      background-size: 400% 100%;
+      image-rendering: pixelated;
+      animation: vivo 0.8s steps(4) infinite;
+    }
+
+    @keyframes vivo { to { background-position: 133.334% 0; } }
+
+    .class-card .class-sprite { width: 112px; height: 112px; right: 10px; bottom: 14px; opacity: 0.6; }
+
+    .bichos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.5rem 0;
+      margin-top: 1.6rem;
+    }
+
+    .class-card.dimmed { opacity: 0.85; }
+    .class-card.dimmed .class-sprite { opacity: 0.6; filter: none; }
+
+    /* Clima */
+    .weather-btns { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1rem; }
+    .btn-ghost[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #1b0f05; }
+
+    .finale { padding-bottom: 5rem; }
+
+    .specs { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.6rem; }
+
+    footer a { color: var(--gold); }
+    footer p + p { margin-top: 0.4rem; }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .steps, .soon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .class-card { min-height: 170px; }
+      nav { display: none; }
+      .hero { min-height: 0; padding: 0 0 2rem; background: none; }
+      .hero::before {
+        position: static;
+        width: 100%;
+        height: 330px;
+        background: linear-gradient(0deg, #0a0809 0%, rgba(10, 8, 9, 0) 35%), url(img/fotos/capa.webp) 71% 0 / auto 112%;
+      }
+      .hero-text { padding: 0 1.25rem; max-width: 560px; }
+      .logo { width: 230px; margin-top: -40px; }
+      .bichos { justify-content: center; gap: 0.5rem 1rem; }
+      .bichos .boneco { --e: 3 !important; }
+    }
+
+    @media (max-width: 600px) {
+      .grid-2, .npc-grid, .steps { grid-template-columns: 1fr; }
+      .soon-grid { gap: 0.6rem; }
+      .soon-grid .card.photo > div { padding: 0.6rem; }
+      .soon-grid .card-title { font-size: 0.9rem; margin: 0; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats li:last-child { grid-column: 1 / -1; }
+      section { padding: 3.5rem 1.25rem 1.5rem; }
+      .fire-frame img { width: 100%; }
+      .fire-overlay { padding: 0.8rem 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before { animation: none !important; transition: none !important; }
+    }
+  
 </style>
 </head>
 <body>
-<nav class="topo" aria-label="Seções">
-<a href="#hoje">Onde está</a><a href="#jogar">Como se joga</a><a href="#cidade">A cidade</a><a href="#herois">Heróis</a><a href="#cacada">A caçada</a><a href="#itens">Itens e missões</a><a href="#visual">Arte e som</a><a href="#plano">O que mudou</a><a href="#proximo">Próximos passos</a><a href="#ia">Para outra IA</a>
-</nav>
+  <div class="ambient-light" id="ambient"></div>
+  <canvas id="ember-canvas"></canvas>
 
-<header class="capa" id="topo">
-<div class="cena">
-<div class="fotos" id="fotos">
-<img src="img/fotos/cidade-0-brilhos.webp" class="acesa" alt="A cidade do jogo de noite, em pixel art, com uma torre em ruínas no meio da praça. Cada brilho entregue acende mais casas.">
-<img data-src="img/fotos/cidade-1-brilhos.webp" alt=""><img data-src="img/fotos/cidade-2-brilhos.webp" alt=""><img data-src="img/fotos/cidade-3-brilhos.webp" alt=""><img data-src="img/fotos/cidade-4-brilhos.webp" alt=""><img data-src="img/fotos/cidade-5-brilhos.webp" alt="">
-</div>
-<div class="chamada">
-<h1 class="logo" aria-label="Quest for Fire"><img src="img/logo-letras.png" width="116" height="82" alt="Quest for Fire"><i></i></h1>
-<p>A cidade perdeu a luz. Seus heróis lutam sozinhos no bosque, e cada brilho que eles trazem acende um pedaço dela.</p>
-<a class="botao" href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip">Baixar para Windows</a>
-</div>
-<div class="torre">
-<p id="aviso" aria-live="polite">Nenhum brilho na torre. Só a taverna tem luz.</p>
-<div class="botoes"><button class="botao" id="levar">Levar um brilho à torre</button><button class="botao leve" id="apagar">Apagar</button></div>
-</div>
-</div>
-</header>
+  <header>
+    <div class="nav-inner">
+      <a href="#topo" class="brand"><span class="brand-dot"></span><span>Quest for Fire</span></a>
+      <nav aria-label="Seções">
+        <a href="#jogo">O jogo</a>
+        <a href="#classes">Heróis</a>
+        <a href="#bosque">Bosque</a>
+        <a href="#cidade">Cidade</a>
+        <a href="#chama">A chama</a>
+        <a href="#breve">Em breve</a>
+      </nav>
+      <div class="glow-meter" id="glow-readout">Brilho 0%</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
 
-<main id="conteudo">
-<section class="hoje" id="hoje"><div class="dentro">
-<h2>Já dá para jogar do começo ao grande chefe do Bosque</h2>
-<p class="intro">Quest for Fire é um roguelike RPG de combate automático (autobattler, meio idle), em pixel art, para PC e para qualquer público. É o primeiro jogo do Victor, estudante de Análise e Desenvolvimento de Sistemas, feito em Godot 4.8 com ajuda de IA. Este é o retrato do jogo em <strong>27 de dezembro de 2026</strong>, cinco dias depois da criação do repositório. Tudo o que aparece nas fotos é o jogo rodando.</p>
-<ul class="numeros">
-<li><b>3</b>classes de herói</li><li><b>33</b>habilidades</li><li><b>28</b>monstros, com 3 chefes</li><li><b>13</b>lugares no Bosque</li><li><b>21</b>receitas na forja</li><li><b>1 de 4</b>locais de caça abertos</li>
-</ul>
-<div class="duas">
-<div><h3>Pronto e jogável</h3><ul>
-<li>Abertura, tela inicial, três espaços de save e opções.</li>
-<li>Taverna para escolher o primeiro herói e chamar os outros.</li>
-<li>Cidade que se acende com os brilhos, com loja, ferraria, igreja, quartel, baú e quadro de missões.</li>
-<li>Bosque completo: três níveis de caçada, 9 ondas, emboscadas, dois mini chefes e o Treant Ancião.</li>
-<li>Habilidades, equipamento em quatro raridades, forja, poções automáticas e quatro missões.</li>
-<li>Dia e noite, chuva, neve e dia árido na cidade.</li>
-<li>Música, efeitos sonoros e um exe para Windows que se atualiza sozinho.</li>
-</ul></div>
-<div><h3>Ainda não existe</h3><ul>
-<li>Montanha, Mausoléu e Caverna. Eles aparecem no menu, trancados.</li>
-<li>Segunda classe e árvore de classes. É a próxima etapa grande.</li>
-<li>Protagonista próprio, com outra abertura.</li>
-<li>Uso para ervas e cogumelos. Por enquanto, só se vendem.</li>
-<li>Efeito da noite e do clima na luta. Hoje mudam só o visual.</li>
-<li>Versão para celular e em inglês.</li>
-<li>Som de passos e de cliques nos menus.</li>
-</ul></div>
-</div>
-</div></section>
+  <main>
+    <section class="hero" id="topo">
+      <div class="hero-text">
+        <h1 class="logo"><img src="img/logo-letras.png" width="116" height="82" alt="Quest for Fire"><i></i></h1>
+        <p class="hero-sub">A cidade se apagou. Junte seus heróis, entre no bosque e traga o brilho de volta.</p>
+        <div class="hero-btns">
+          <a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="cta-btn">Baixar para Windows</a>
+          <a href="#jogo" class="btn-ghost">Conhecer o jogo</a>
+        </div>
+      </div>
+    </section>
 
-<section id="jogar"><div class="dentro">
-<h2>Preparar, caçar, voltar, acender</h2>
-<p class="intro">O jogador cuida das escolhas na cidade. Na caçada, os heróis lutam sozinhos.</p>
-<div class="passo"><figure><img src="img/fotos/taverna.webp" width="1280" height="720" loading="lazy" alt="Interior da taverna à luz de velas, com o taverneiro no balcão e três heróis andando entre as mesas."></figure><div><h3>1. Taverna</h3><p>O jogo começa aqui. O jogador escolhe o primeiro herói, homem ou mulher, e dá um nome a ele. O fogo cospe uma faísca nele: é o primeiro brilho. Depois do primeiro brilho na torre, os outros dois podem entrar de vez, por 1 brilho cada, ou por moedas, para uma caçada só.</p></div></div>
-<div class="passo"><figure><img src="img/fotos/menu-locais-de-caca.webp" width="1280" height="720" loading="lazy" alt="Menu Locais de Caça: o Bosque aberto; Montanha, Mausoléu e Caverna em cinza, com cadeado."></figure><div><h3>2. Cidade</h3><p>É a base. Dá para andar por ela, conversar, comprar, forjar, aceitar missões, trocar equipamento e habilidades e decidir quem vai. Vão até 3 heróis por caçada, de um grupo de até 12.</p></div></div>
-<div class="passo"><figure><img src="img/fotos/luta-mata-fechada.webp" width="1280" height="720" loading="lazy" alt="Luta na Mata Fechada: três heróis à esquerda contra um goblin e duas fadas azuis, com números de dano, registro da luta e barras de vida."></figure><div><h3>3. Caçada</h3><p>São 9 ondas em três lugares e um chefe no fim. Os lutadores ficam parados na cena e agem quando a barra de ação enche. Entre um lugar e outro, a equipe descansa, come o que tem na bolsa e o jogador escolhe avançar ou voltar.</p></div></div>
-<div class="passo"><figure><img src="img/fotos/ferraria.webp" width="1280" height="720" loading="lazy" alt="Interior da ferraria: a forja acesa, a bigorna e o ferreiro com uma exclamação em cima da cabeça."></figure><div><h3>4. Volta</h3><p>A equipe traz itens, moedas e XP. Quem perde fica com tudo, menos 30% do XP da caçada. O botão de voltar respeita a luta: ela termina antes. Um brilho do Treant pode ir para a torre, para um herói da taverna ou para a forja.</p></div></div>
-</div></section>
+    <section id="jogo">
+      <h2>Você prepara, eles lutam</h2>
+      <p class="sec-lead">Um roguelike RPG de combate automático, em pixel art.</p>
+      <div class="grid-3 steps">
+        <div class="card photo">
+          <img src="img/fotos/taverna.webp" width="1280" height="720" loading="lazy" alt="A taverna à luz de velas, com o taverneiro no balcão">
+          <div><div class="card-title">Monte o grupo</div><p>Escolha até três heróis na taverna.</p></div>
+        </div>
+        <div class="card photo">
+          <img src="img/fotos/luta-mata-fechada.webp" width="1280" height="720" loading="lazy" alt="Três heróis lutando contra um goblin e duas fadas na mata">
+          <div><div class="card-title">Entre na caçada</div><p>Onda após onda, avance ou volte com o que já tem.</p></div>
+        </div>
+        <div class="card photo">
+          <img src="img/fotos/ferraria.webp" width="1280" height="720" loading="lazy" alt="O ferreiro ao lado da forja acesa">
+          <div><div class="card-title">Volte mais forte</div><p>Forje peças, aprenda habilidades e parta de novo.</p></div>
+        </div>
+      </div>
+      <ul class="stats" style="margin-top: 1.6rem;">
+        <li><b>3</b>classes</li>
+        <li><b>33</b>habilidades</li>
+        <li><b>28</b>monstros</li>
+        <li><b>21</b>receitas de forja</li>
+        <li><b>13</b>lugares no Bosque</li>
+      </ul>
+    </section>
 
-<section class="escura" id="cidade"><div class="dentro">
-<h2>Cada brilho muda a cidade</h2>
-<p class="intro">Brilho é o recurso mais raro do jogo. O Treant sempre dá um na primeira vitória. Depois a chance é de 15% e sobe 15 pontos a cada vitória sem brilho. A torre aceita até 5.</p>
-<table class="pilha">
-<thead><tr><th>Na torre</th><th>O que acontece</th></tr></thead>
-<tbody>
-<tr><td>Nenhum</td><td>A cidade está escura. Taverna, igreja, quadro, baú e quartel já abrem, mas o quartel ainda não contrata.</td></tr>
-<tr><td>1 brilho</td><td>O Lojista abre a barraca e traz a primeira missão. A torre ganha um andaime, e o dia volta a nascer.</td></tr>
-<tr><td>2 brilhos</td><td>O oeste da cidade se acende, e o Taverneiro tem um pedido.</td></tr>
-<tr><td>3 brilhos</td><td>A Ferraria abre, o quartel começa a contratar e todas as casas se acendem.</td></tr>
-<tr><td>4 e 5 brilhos</td><td>A luz da torre fica mais forte e alcança a cidade inteira.</td></tr>
-</tbody></table>
-<h3 style="margin-top:48px">O tempo passa a cada caçada</h3>
-<p>Um dia claro, o próximo noturno. O clima é sorteado junto. Na chuva, os moradores se abrigam e a loja atende dentro de casa. De noite, eles vão dormir.</p>
-<div class="climas">
-<figure><img src="img/fotos/cidade-dia.webp" width="1920" height="1080" loading="lazy" alt="A praça da cidade de dia."><figcaption>Dia limpo</figcaption></figure>
-<figure><img src="img/fotos/cidade-chuva.webp" width="1920" height="1080" loading="lazy" alt="A praça da cidade numa noite de chuva, com o fogo apagado."><figcaption>Noite de chuva</figcaption></figure>
-<figure><img src="img/fotos/cidade-arido.webp" width="1920" height="1080" loading="lazy" alt="A praça da cidade num dia árido, com luz amarela e capim seco."><figcaption>Dia árido</figcaption></figure>
-<figure><img src="img/fotos/cidade-neve.webp" width="1920" height="1080" loading="lazy" alt="A praça da cidade com neve nos telhados."><figcaption>Neve</figcaption></figure>
-</div>
-<h3>Quem mora aqui</h3>
-<ul class="moradores">
-<li><img src="img/rostos/taverneiro.png" alt=""><div><strong>Taverneiro.</strong> Recebe o jogador, compra os itens pessoais dos heróis e pede a caça aos lobeiros.</div></li>
-<li><img src="img/rostos/lojista.png" alt=""><div><strong>Lojista.</strong> Vende poções, peças do começo e materiais. O estoque volta a cada caçada.</div></li>
-<li><img src="img/rostos/ferreiro.png" alt=""><div><strong>Ferreiro.</strong> Forja 21 peças e usa um brilho para transformar uma peça azul em roxa.</div></li>
-<li><img src="img/rostos/sargento.png" alt=""><div><strong>General.</strong> No quartel, contrata guerreiros por 250 moedas e abre o pátio de treino.</div></li>
-<li><img src="img/rostos/sineiro.png" alt=""><div><strong>Sineiro.</strong> Cuida sozinho da igreja abandonada.</div></li>
-<li><img src="img/rostos/ancia.png" alt=""><div><strong>Moradora, Anciã, Ajudante e dois guardas.</strong> Passeiam, conversam entre si e têm falas próprias.</div></li>
-</ul>
-<div class="galeria">
-<figure><img src="img/fotos/igreja.webp" width="1280" height="720" loading="lazy" alt="Igreja abandonada: bancos quebrados, um buraco no telhado, velas e bilhetes."><figcaption>O padre cuidava do fogo do altar e da torre. Há 7 anos ele saiu numa noite e não voltou. A igreja guarda bilhetes e pistas.</figcaption></figure>
-<figure><img src="img/fotos/quartel.webp" width="1280" height="720" loading="lazy" alt="Sala do General no quartel, com armas na parede e dois recrutas perto do feno."><figcaption>O quartel tem a sala do General, o alojamento e um pátio para treinar contra bonecos, sem risco e sem XP.</figcaption></figure>
-</div>
-</div></section>
+    <section id="classes">
+      <h2>Escolha um herói</h2>
+      <p class="sec-lead">Cada classe tem o seu jeito de lutar. Quem você chamaria primeiro?</p>
+      <div class="grid-3" id="class-grid">
+        <div class="card class-card selected" tabindex="0" role="button" aria-pressed="true">
+          <div class="class-sprite-halo" aria-hidden="true"></div>
+          <span class="boneco class-sprite" style="--l:16;--e:7;background-image:url(img/sprites/escudeiro_1_homem.png)"></span>
+          <div class="class-content"><div class="card-title">Escudeiro</div><p>Fica na frente, segura os golpes e protege o grupo.</p></div>
+        </div>
+        <div class="card class-card dimmed" tabindex="0" role="button" aria-pressed="false">
+          <div class="class-sprite-halo" aria-hidden="true"></div>
+          <span class="boneco class-sprite" style="--l:16;--e:7;background-image:url(img/sprites/arqueiro_1_mulher.png)"></span>
+          <div class="class-content"><div class="card-title">Arqueira</div><p>Demora a atirar, mas cada flecha pesa.</p></div>
+        </div>
+        <div class="card class-card dimmed" tabindex="0" role="button" aria-pressed="false">
+          <div class="class-sprite-halo" aria-hidden="true"></div>
+          <span class="boneco class-sprite" style="--l:16;--e:7;background-image:url(img/sprites/alquimista_1_homem.png)"></span>
+          <div class="class-content"><div class="card-title">Alquimista</div><p>Um frasco cura. O outro queima.</p></div>
+        </div>
+      </div>
+    </section>
 
-<section id="herois"><div class="dentro">
-<h2>Três classes para começar</h2>
-<p class="intro">Cada herói leva para a luta 4 habilidades ativas, 1 ultimate, 1 contra-ataque e 1 passiva, e as usa sozinho, na ordem em que foram equipadas. Todo XP também vira ponto de classe, que compra habilidades. O nível de classe nunca cai.</p>
-<div class="classes">
-<article><div class="pose"><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/escudeiro_1_mulher.png)"></span><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/escudeiro_1_homem.png)"></span></div><h3>Escudeiro</h3><p>Fica na frente e segura os golpes. É a única classe com escudo por enquanto. Começa com 18 de vida, 20 de mana e 5 de defesa.</p><h4>Ativas</h4>
-<dl>
-<div><dt>Golpe de Escudo <small>já vem aprendida</small></dt><dd>Bate com o dobro da força. O inimigo fica tonto e para por 2,5 segundos.</dd></div>
-<div><dt>Erguer Escudo <small>50 pontos</small></dt><dd>Quando está com metade da vida, se protege: +5 de defesa por 6 segundos e +10 de Brasa até o fim da luta.</dd></div>
-<div><dt>Golpe Giratório <small>90 pontos</small></dt><dd>Gira e acerta todos os inimigos, mas erra bem mais. Só usa contra dois ou mais.</dd></div>
-<div><dt>Corte Fundo <small>140 pontos</small></dt><dd>Um golpe comum que abre um corte. O inimigo sangra por 6 segundos.</dd></div>
-<div><dt>Segundo Fôlego <small>180 pontos</small></dt><dd>Com metade da vida, respira fundo e recupera 30% dela.</dd></div>
-<div><dt>Atiçar a Brasa <small>220 pontos, nível de classe 4</small></dt><dd>Acende a coragem do grupo. Cada um ganha +10 de Brasa até o fim da luta.</dd></div>
-</dl>
-<h4>Ultimate</h4>
-<dl>
-<div><dt>Ninguém Fica para Trás <small>300 pontos, nível de classe 4</small></dt><dd>Com metade da vida, se recusa a cair. Recupera 30% da vida, ganha +6 de defesa por 10 segundos e dá +15 de Brasa ao grupo até o fim da luta.</dd></div>
-</dl>
-<h4>Contra-ataques</h4>
-<dl>
-<div><dt>Revide <small>já vem aprendida</small></dt><dd>Quando leva um golpe de perto, pode devolver outro na hora. Quanto mais Brasa, mais vezes.</dd></div>
-<div><dt>Guarda Alta <small>100 pontos</small></dt><dd>Quando leva qualquer golpe, pode ganhar +3 de defesa por 4 segundos. Quanto mais Brasa, mais vezes.</dd></div>
-</dl>
-<h4>Passivas</h4>
-<dl>
-<div><dt>Couro Grosso <small>60 pontos</small></dt><dd>Tem 15% mais vida.</dd></div>
-<div><dt>Sangue nos Olhos <small>130 pontos</small></dt><dd>Com metade da vida ou menos, bate 25% mais forte.</dd></div>
-</dl>
-</article>
-<article><div class="pose"><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/arqueiro_1_mulher.png)"></span><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/arqueiro_1_homem.png)"></span></div><h3>Arqueiro</h3><p>É o mais lento e o que bate mais forte. Começa com 12 de vida, 12 de mana e 4 de defesa. As flechas não acabam.</p><h4>Ativas</h4>
-<dl>
-<div><dt>Tiro Certeiro <small>já vem aprendida</small></dt><dd>Uma flecha com o dobro da força, que erra menos.</dd></div>
-<div><dt>Chuva de Flechas <small>50 pontos</small></dt><dd>As flechas caem em todos os inimigos, mas erram mais. Só usa contra dois ou mais.</dd></div>
-<div><dt>Rajada <small>90 pontos</small></dt><dd>Atira três flechas seguidas em um inimigo. Cada uma erra mais que a comum.</dd></div>
-<div><dt>Flecha Envenenada <small>140 pontos</small></dt><dd>Uma flecha comum com veneno, que continua machucando por 8 segundos.</dd></div>
-<div><dt>Flecha de Fumaça <small>180 pontos, nível de classe 4</small></dt><dd>A fumaça cega os inimigos. Todos erram 20% mais por 6 segundos.</dd></div>
-<div><dt>Tiro na Perna <small>220 pontos</small></dt><dd>Uma flecha comum que deixa o inimigo 40% mais lento por 6 segundos.</dd></div>
-</dl>
-<h4>Ultimate</h4>
-<dl>
-<div><dt>Aljava Vazia <small>300 pontos, nível de classe 4</small></dt><dd>Atira tudo o que tem: oito flechas seguidas. Quando um inimigo cai, as outras vão no próximo. Guarda para o chefe ou três inimigos.</dd></div>
-</dl>
-<h4>Contra-ataques</h4>
-<dl>
-<div><dt>À Queima-Roupa <small>já vem aprendida</small></dt><dd>Quando leva um golpe de perto, pode soltar uma flecha em quem bateu. Quanto mais Brasa, mais vezes.</dd></div>
-<div><dt>Passo de Corvo <small>100 pontos</small></dt><dd>Pode escapar de um golpe que ia acertar, de perto ou de longe. Quanto mais Brasa, mais vezes.</dd></div>
-</dl>
-<h4>Passivas</h4>
-<dl>
-<div><dt>Ponta Afiada <small>60 pontos</small></dt><dd>Ganha mais 3% de chance de um golpe crítico.</dd></div>
-<div><dt>Mão Leve <small>130 pontos</small></dt><dd>Age 10% mais rápido.</dd></div>
-</dl>
-</article>
-<article><div class="pose"><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/alquimista_1_mulher.png)"></span><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/alquimista_1_homem.png)"></span></div><h3>Alquimista</h3><p>Cura, apoia e queima. O golpe dele é mágico. Começa com 15 de vida, 18 de mana e 4 de defesa.</p><h4>Ativas</h4>
-<dl>
-<div><dt>Frasco de Cura <small>já vem aprendida</small></dt><dd>Devolve vida a quem está mais ferido no grupo.</dd></div>
-<div><dt>Frasco Ácido <small>50 pontos</small></dt><dd>Joga ácido em um inimigo, com o dobro da força.</dd></div>
-<div><dt>Tônico <small>90 pontos</small></dt><dd>O grupo age 25% mais rápido por 8 segundos e ganha +10 de Fervor até o fim da luta. Às vezes não pega.</dd></div>
-<div><dt>Frasco de Gelo <small>140 pontos</small></dt><dd>Acerta todos os inimigos, que ficam 25% mais lentos por 5 segundos. Só usa contra dois ou mais.</dd></div>
-<div><dt>Óleo Quente <small>180 pontos</small></dt><dd>Esquenta o óleo por 1,5 segundo e queima um inimigo com o triplo da força.</dd></div>
-<div><dt>Bálsamo <small>220 pontos, nível de classe 4</small></dt><dd>Prepara por 1 segundo e devolve vida a cada um do grupo.</dd></div>
-</dl>
-<h4>Ultimate</h4>
-<dl>
-<div><dt>Acorda-Defunto <small>300 pontos, nível de classe 4</small></dt><dd>Prepara por 2 segundos um cheiro que acorda até defunto. Cura muito o grupo, e quem caiu levanta com um terço da vida. Guarda para quando alguém está em perigo.</dd></div>
-</dl>
-<h4>Contra-ataques</h4>
-<dl>
-<div><dt>Frasco na Cara <small>já vem aprendida</small></dt><dd>Quando leva um golpe de perto, pode quebrar um frasco em quem bateu. Quanto mais Brasa, mais vezes.</dd></div>
-<div><dt>Vapor Sonífero <small>100 pontos</small></dt><dd>Quem bate de perto pode ficar tonto por 2 segundos. Quanto mais Brasa, mais vezes.</dd></div>
-</dl>
-<h4>Passivas</h4>
-<dl>
-<div><dt>Sem Desperdício <small>60 pontos</small></dt><dd>Cada habilidade gasta 1 de mana a menos.</dd></div>
-<div><dt>Mão de Boticário <small>130 pontos</small></dt><dd>As curas dele devolvem 25% a mais.</dd></div>
-</dl>
-</article>
-</div>
-<div class="duas" style="margin-top:56px">
-<div><h3>Brasa e Fervor</h3><p>Todo personagem tem os dois, de 0 a 100, com 50 no meio. A ideia vem de Bravery e Faith, de Final Fantasy Tactics.</p><ul><li><strong>Brasa</strong> é coragem: muda o dano físico e a chance de contra-atacar. Quem tem pouca acha mais tesouro.</li><li><strong>Fervor</strong> é fé: muda o dano mágico, a cura e a chance de um apoio pegar.</li></ul></div>
-<figure><img src="img/fotos/menu-status.webp" width="1280" height="720" loading="lazy" alt="Ficha de uma Escudeira de nível 3, com vida, mana, defesa, velocidade, ataque, magia, mira, crítico, Brasa e Fervor."></figure>
-</div>
-</div></section>
+    <section id="bosque">
+      <h2>Alguém mora no Bosque</h2>
+      <p class="sec-lead">Estes são alguns dos que você vai encontrar. Os outros preferem se apresentar sozinhos.</p>
+      <div class="bichos" role="img" aria-label="Oito monstros do Bosque: goblin, fada, cavaleiro de lobo, esporento, cervo, fogo-fátuo, naga e coveiro">
+        <span class="boneco" style="--l:32;--e:3;background-image:url(img/sprites/goblin.png)"></span>
+        <span class="boneco" style="--l:32;--e:3;background-image:url(img/sprites/fada.png)"></span>
+        <span class="boneco" style="--l:32;--e:3;background-image:url(img/sprites/cavaleiro_de_lobo.png)"></span>
+        <span class="boneco" style="--l:32;--e:3;background-image:url(img/sprites/esporento.png)"></span>
+        <span class="boneco" style="--l:32;--e:3;background-image:url(img/sprites/cervo.png)"></span>
+        <span class="boneco" style="--l:32;--e:3;background-image:url(img/sprites/fogo_fatuo.png)"></span>
+        <span class="boneco" style="--l:40;--e:3;background-image:url(img/sprites/naga.png)"></span>
+        <span class="boneco" style="--l:40;--e:3;background-image:url(img/sprites/coveiro.png)"></span>
+      </div>
+    </section>
 
-<section class="escura" id="cacada"><div class="dentro">
-<h2>O Bosque fica mais fundo com o herói</h2>
-<p class="intro">A caçada inteira usa um de três níveis, decidido pelo herói mais forte que vai. O jogador não vê o número. Cada trecho de 3 ondas sorteia um de dois lugares.</p>
-<table class="pilha">
-<thead><tr><th>Nível</th><th>Lugares</th><th>Chefe</th></tr></thead>
-<tbody>
-<tr><td>1, com herói 1</td><td data-l="Lugares">Clareira ou Riacho, Trilha ou Acampamento, Plantação ou Lago</td><td data-l="Chefe">Ursa Velha ou Caçador Perdido</td></tr>
-<tr><td>2, com herói 2</td><td data-l="Lugares">Trilha ou Cogumelos, Lago da Ilha ou Cemitério, Pântano ou Acampamento</td><td data-l="Chefe">Ursa Velha ou Caçador Perdido</td></tr>
-<tr><td>3, com herói 3 ou mais</td><td data-l="Lugares">Mata Fechada ou Círculo de Pedras, Pântano ou Lago da Ilha, Cemitério ou Cogumelos</td><td data-l="Chefe">Treant Ancião, na Árvore Antiga</td></tr>
-</tbody></table>
-<div class="chefes" style="margin-top:40px">
-<figure><img src="img/fotos/chefe-ursa-velha.webp" width="1280" height="720" loading="lazy" alt="Apresentação da Ursa Velha, a fome da mata, diante de três heróis."><figcaption>Ursa Velha. Os mini chefes têm mais chance de soltar equipamento.</figcaption></figure>
-<figure><img src="img/fotos/chefe-treant.webp" width="1280" height="720" loading="lazy" alt="Apresentação do Treant Ancião, o guardião do Bosque, uma árvore enorme com rosto."><figcaption>Treant Ancião. Ele começa a luta chamando uma fada que o cura aos poucos.</figcaption></figure>
-</div>
-<h3 style="margin-top:40px">Os 25 monstros comuns</h3>
-<ul class="bichos">
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/goblin.png)"></span>Goblin</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/goblin_herbanario.png)"></span>Goblin Herbanário</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/gremlin.png)"></span>Gremlin</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/satiro.png)"></span>Sátiro</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/cavaleiro_de_lobo.png)"></span>Cavaleiro de Lobo</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/centauro.png)"></span>Centauro</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/cervo.png)"></span>Cervo</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/javali.png)"></span>Javali</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/cao_sombrio.png)"></span>Cão Sombrio</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/corvo_carniceiro.png)"></span>Corvo Carniceiro</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/aranha.png)"></span>Aranha</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/sapo_boi.png)"></span>Sapo-boi</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/sanguessuga.png)"></span>Sanguessuga</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/esporento.png)"></span>Esporento</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/fada.png)"></span>Fada Azul</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/fogo_fatuo.png)"></span>Fogo-fátuo</li>
-<li><span class="boneco" style="--l:40;--e:4;background-image:url(img/sprites/espirito_do_vento.png)"></span>Espírito do Vento</li>
-<li><span class="boneco" style="--l:40;--e:4;background-image:url(img/sprites/elemental_de_agua.png)"></span>Elemental de Água</li>
-<li><span class="boneco" style="--l:40;--e:4;background-image:url(img/sprites/naga.png)"></span>Naga</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/afogado.png)"></span>Afogado</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/xama_do_brejo.png)"></span>Xamã do Brejo</li>
-<li><span class="boneco" style="--l:32;--e:4;background-image:url(img/sprites/druida_caido.png)"></span>Druida Caído</li>
-<li><span class="boneco" style="--l:40;--e:4;background-image:url(img/sprites/coveiro.png)"></span>Coveiro</li>
-<li><span class="boneco" style="--l:40;--e:4;background-image:url(img/sprites/lavrador_morto.png)"></span>Lavrador Morto</li>
-<li><span class="boneco" style="--l:40;--e:4;background-image:url(img/sprites/sentinela_de_pedra.png)"></span>Sentinela de Pedra</li>
-</ul>
-<div class="duas">
-<div><h3>Regras da luta</h3><ul>
-<li>Cada lutador tem uma barra de ação. Cheia, vale uma habilidade ou o golpe básico.</li>
-<li>Cada ponto de defesa do alvo dá 5% de chance de o golpe errar. O crítico dobra o dano e começa em 3%.</li>
-<li>Os golpes vão no primeiro da fila, e o Escudeiro fica na frente.</li>
-<li>A força dos inimigos cresce com o tamanho do grupo.</li>
-<li>Subir de nível no meio da luta não cura.</li>
-</ul></div>
-<div><h3>Entre as lutas</h3><ul>
-<li>O descanso só acontece antes de mudar de lugar. Cura 25% da vida sem comida e até 65% com comida.</li>
-<li>As poções são bebidas sozinhas, na porcentagem que o jogador escolhe para cada herói.</li>
-<li>No meio da caçada, a equipe acha recursos ou cai numa emboscada.</li>
-<li>O item cai na hora em que o monstro morre e voa para a bolsa. Se não couber, fica no chão até alguém pegar.</li>
-<li>Com a bolsa aberta, o jogo espera antes de avançar.</li>
-</ul></div>
-</div>
-</div></section>
+    <section id="cidade">
+      <h2>A cidade muda enquanto você caça</h2>
+      <p class="sec-lead">A cada volta, um novo dia, uma nova noite e outro tempo lá fora.</p>
+      <div class="weather-btns" role="group" aria-label="Tempo da cidade">
+        <button type="button" class="btn-ghost" data-clima="3-brilhos" aria-pressed="true">Noite</button>
+        <button type="button" class="btn-ghost" data-clima="dia" aria-pressed="false">Dia</button>
+        <button type="button" class="btn-ghost" data-clima="chuva" aria-pressed="false">Chuva</button>
+        <button type="button" class="btn-ghost" data-clima="arido" aria-pressed="false">Árido</button>
+        <button type="button" class="btn-ghost" data-clima="neve" aria-pressed="false">Neve</button>
+      </div>
+      <img class="shot" id="city-img" src="img/fotos/cidade-3-brilhos.webp" width="1920" height="1080" loading="lazy" alt="A praça da cidade à noite">
+    </section>
 
-<section id="itens"><div class="dentro">
-<h2>Itens, forja e missões</h2>
-<div class="duas" style="margin-top:28px">
-<div><h3>Equipamento</h3><p>São oito lugares: arma, mão esquerda, cabeça, peito, pernas, pés, anel e colar. Armas e escudos são de uma classe; roupa serve em todos. A raridade diz quantos bônus foram sorteados: cinza nenhum, verde 1, azul 2 e roxa 3. A roxa não cai: só o Ferreiro faz, com um brilho.</p>
-<h4>Bolsa e baú</h4><p>Cada herói tem 9 espaços. Na cidade, o baú da praça guarda o resto, e o que está nele vale para a forja e para as missões. O dinheiro é um valor só, do jogador.</p>
-<h4>As quatro missões</h4><ul><li><strong>Trilha segura</strong>, do Lojista: derrotar 12 monstros. Ensina como funciona.</li><li><strong>Couro para botas</strong>, do Lojista, depois da primeira.</li><li><strong>Caça aos lobeiros</strong>, do Taverneiro, com 2 brilhos.</li><li><strong>Medalhão perdido</strong>, do Ferreiro, com 3 brilhos.</li></ul></div>
-<div><figure><img src="img/fotos/menu-habilidades.webp" width="1280" height="720" loading="lazy" alt="Aba Habilidades da ficha, com a barra de 7 espaços e a lista da Escudeira."></figure><figure style="margin-top:24px"><img src="img/fotos/menu-forja.webp" width="1280" height="720" loading="lazy" alt="Janela da forja, com a lista de peças e o custo em couro e moedas."></figure></div>
-</div>
-</div></section>
+    <section class="finale" id="chama">
+      <h2>A chama que devolve a esperança</h2>
+      <p class="sec-lead">Cada brilho trazido da caçada reacende um morador. Experimente.</p>
+      <div class="fire-frame">
+        <img id="campfire-img" src="img/fotos/fogueira.webp" width="1344" height="756" alt="O lojista e o ferreiro sentados em volta de uma fogueira, no escuro">
+        <div class="fire-shadow-mask" id="fire-shadow-mask"></div>
+        <div class="chest-glow chest-glow-shop" id="glow-shop" aria-hidden="true"></div>
+        <div class="chest-glow chest-glow-smith" id="glow-smith" aria-hidden="true"></div>
+      </div>
+      <div class="spark-panel">
+        <div class="spark-controls">
+          <div class="spark-count" id="spark-display" aria-live="polite">0 brilhos trazidos</div>
+          <div class="spark-btns">
+            <button type="button" class="cta-btn" id="btn-add-spark">+ Trazer 1 brilho</button>
+            <button type="button" class="btn-ghost" id="btn-reset-spark">Apagar</button>
+          </div>
+        </div>
+        <div class="npc-grid">
+          <div class="npc-box" id="npc-shop">
+            <div class="card-title">Lojista</div>
+            <p id="npc-shop-status">Apagado: precisa de <strong>1 brilho</strong> para abrir a barraca.</p>
+          </div>
+          <div class="npc-box" id="npc-smith">
+            <div class="card-title">Ferreiro</div>
+            <p id="npc-smith-status">Sem esperança: precisa de <strong>3 brilhos</strong> para voltar a forjar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="escura" id="visual"><div class="dentro">
-<h2>Só o fogo e as pessoas têm cor viva</h2>
-<p class="intro">A cidade é triste e gasta, e a luz quente faz o contraste. As referências são Mina the Hollower, no clima, Final Fantasy Tactics, nas classes, e Ragnarok Online, no tamanho dos ícones.</p>
-<div class="duas">
-<div><h3>Arte</h3><ul>
-<li>Heróis, moradores, monstros, casas, árvores e ícones da interface são desenhos próprios, feitos por programas em Python.</li>
-<li>Chão, água, ruas e a maioria dos ícones de itens vêm de pacotes comprados, usados sem alteração.</li>
-<li>Pessoas têm 16×16 pixels. Monstros vão até 48×48, sem ampliar.</li>
-<li>Personagens e cenário não têm contorno preto: a borda é um tom escuro da própria cor.</li>
-<li>A arma é um desenho à parte. Aparece na mão durante a caçada e guardada na cidade.</li>
-<li>Os rostos dos heróis ainda são provisórios.</li>
-</ul></div>
-<div><h3>Som</h3><ul>
-<li>Cinco músicas próprias: tela inicial, taverna, cidade, Bosque e Treant.</li>
-<li>Golpes, portas, vento, chuva e bichos também são sons próprios. O fogo usa gravações reais de uso livre.</li>
-<li>O fogo só se ouve de perto e cresce quando o herói chega.</li>
-</ul><h3 style="margin-top:28px">Controles</h3><ul>
-<li>Mouse e teclado fazem tudo. WASD ou setas andam.</li>
-<li>Interagir é sempre E ou Enter. Esc fecha.</li>
-<li>C abre o personagem, V os heróis e Tab o menu de locais.</li>
-<li>O clique direito num menu faz o mesmo que Enter.</li>
-</ul></div>
-</div>
-</div></section>
+    <section id="breve">
+      <h2>Em breve</h2>
+      <p class="sec-lead">Três lugares ainda estão trancados, e cada herói vai poder juntar duas classes.</p>
+      <div class="grid-3 soon-grid">
+        <div class="card photo soon"><img src="img/fotos/breve-montanha.png" alt="Montanha" loading="lazy"><div><div class="card-title">Montanha</div></div></div>
+        <div class="card photo soon"><img src="img/fotos/breve-mausoleu.png" alt="Mausoléu" loading="lazy"><div><div class="card-title">Mausoléu</div></div></div>
+        <div class="card photo soon"><img src="img/fotos/breve-caverna.png" alt="Caverna" loading="lazy"><div><div class="card-title">Caverna</div></div></div>
+      </div>
+      <div class="specs" aria-label="Sobre o projeto">
+        <span class="badge">Em desenvolvimento</span>
+        <span class="badge">Windows</span>
+        <span class="badge">Português</span>
+        <span class="badge">Feito em Godot 4.8</span>
+      </div>
+    </section>
+  </main>
 
-<section id="plano"><div class="dentro">
-<h2>O que mudou desde o plano original</h2>
-<p class="intro">A versão anterior desta página, de 23 de dezembro, era o documento de design de um jogo que ainda não existia. Onde as duas discordam, vale a coluna da direita.</p>
-<table class="pilha">
-<thead><tr><th>Assunto</th><th>Plano de 23/12</th><th>Hoje, 27/12</th></tr></thead>
-<tbody>
-<tr><td>Nome</td><td data-l="Antes">Quest for Fire, provisório, com ideias como Busca pelo Brilho ou Busca pelo Brio em português</td><td data-l="Hoje">Quest for Fire, ainda provisório</td></tr>
-<tr><td>Etapa</td><td data-l="Antes">Conceito fechado, protótipo cinza por fazer</td><td data-l="Hoje">Jogável do começo ao Treant, com arte e som</td></tr>
-<tr><td>Locais de caça</td><td data-l="Antes">4 no MVP</td><td data-l="Hoje">Bosque pronto; Montanha, Mausoléu e Caverna por fazer</td></tr>
-<tr><td>Inventário e equipamento</td><td data-l="Antes">Depois do MVP</td><td data-l="Hoje">Prontos, com raridades e forja</td></tr>
-<tr><td>Loja e Ferreiro por brilhos</td><td data-l="Antes">Depois do MVP</td><td data-l="Hoje">Prontos, com 1 e 3 brilhos</td></tr>
-<tr><td>Clima sombrio</td><td data-l="Antes">Só na versão final</td><td data-l="Hoje">Já é o visual do jogo inteiro</td></tr>
-<tr><td>Arte</td><td data-l="Antes">Pacotes prontos do itch.io</td><td data-l="Hoje">Quase toda própria; pacotes no chão, na água e nos itens</td></tr>
-<tr><td>Heróis</td><td data-l="Antes">2 ou 3 classes, sem nome</td><td data-l="Hoje">3 classes, com nome, homem ou mulher, e grupo de até 12</td></tr>
-<tr><td>Derrota</td><td data-l="Antes">Volta à cidade</td><td data-l="Hoje">Volta à cidade e perde 30% do XP da caçada</td></tr>
-<tr><td>Evolução de classe</td><td data-l="Antes">Guerreiro, Paladino, Ladino, Black Mage, White Mage</td><td data-l="Hoje">Ainda em aberto. A próxima etapa é usar duas classes juntas</td></tr>
-<tr><td>Notas do projeto</td><td data-l="Antes">Cofre separado do Obsidian</td><td data-l="Hoje">Dentro do repositório do jogo, junto com o código</td></tr>
-</tbody></table>
-</div></section>
+  <footer>
+    <p><strong>Quest for Fire</strong>, o primeiro jogo do Victor · Dezembro de 2026</p>
+    <p>Com arte de Aleksandr Makarov (<a href="https://www.patreon.com/iknowkingrabbit">@IknowKingRabbit</a>) e <a href="https://franuka.itch.io/">Franuka</a> (CC BY 4.0) em parte do cenário e dos ícones.</p>
+  </footer>
 
-<section class="escura" id="proximo"><div class="dentro">
-<h2>Próximos passos</h2>
-<div class="duas" style="margin-top:28px">
-<div><h3>Em ordem</h3><ol style="padding-left:22px">
-<li>Victor testa o que entrou nos últimos dias: a dificuldade do Bosque, o ritmo das habilidades, o quartel, o clima e o exe no Windows.</li>
-<li>Segunda classe: o herói usa duas ao mesmo tempo, e cada uma ganha XP pelo uso.</li>
-<li>Os outros locais de caça, começando pela Montanha.</li>
-</ol></div>
-<div><h3>Perguntas em aberto</h3><ul>
-<li>Qual será a primeira missão principal? Hoje só há secundárias.</li>
-<li>O que a noite e o clima mudam na caçada?</li>
-<li>Para que servem ervas, cogumelos e flores: alquimia, poções, receitas?</li>
-<li>Está difícil demais para quem caça sozinho? O Arqueiro sozinho quase nunca vence o Treant com herói 3 e o equipamento do começo.</li>
-<li>O Ferreiro, com 3 brilhos, demora demais para abrir?</li>
-</ul></div>
-</div>
-</div></section>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const progressFill = document.getElementById('progress-fill');
+      const glowReadout = document.getElementById('glow-readout');
+      const campfireImg = document.getElementById('campfire-img');
+      const fireShadowMask = document.getElementById('fire-shadow-mask');
+      const glowShop = document.getElementById('glow-shop');
+      const glowSmith = document.getElementById('glow-smith');
+      let bonusSparks = 0;
 
-<section class="ia" id="ia"><div class="dentro">
-<h2>Vai mostrar o projeto a outra IA?</h2>
-<p class="intro">Copie o texto desta página inteira e cole na conversa com o Gemini ou outra IA. Ele já diz a data, o que existe e o que falta.</p>
-<div class="botoes" style="margin-bottom:36px"><button class="botao" id="copiar">Copiar o estado do jogo</button><span id="copiado" role="status" style="align-self:center"></span></div>
-<div class="duas">
-<div><h3>Para ajudar sem se perder</h3><ul>
-<li>Trate só a lista "Pronto e jogável" como existente. O resto é ideia ou plano.</li>
-<li>Os números do jogo ainda são propostas em teste, não regras finais.</li>
-<li>Prefira passos pequenos e testáveis. O Victor é iniciante em Godot.</li>
-<li>Escreva em português do Brasil, com explicações curtas.</li>
-<li>Não proponha alterar as imagens dos pacotes nem publicá-las soltas: a licença proíbe.</li>
-<li>Classe do começo tem habilidade de nome simples. Nome de impacto fica para as avançadas.</li>
-<li>Há segredos da história que não estão nesta página de propósito.</li>
-</ul></div>
-<div><h3>Como o projeto é feito</h3><ul>
-<li><strong>Motor:</strong> Godot 4.8, versão padrão, com GDScript tipado e renderer Compatibility. A tela base é de 640×360.</li>
-<li><strong>Código:</strong> repositório privado no GitHub, por causa da licença dos pacotes. Cada mudança entra por pull request.</li>
-<li><strong>Números:</strong> heróis, monstros, itens, habilidades e locais são fichas que se editam no Inspetor do Godot, sem mexer no código.</li>
-<li><strong>Claude:</strong> escreve código, arte e som com o Victor, que decide e testa.</li>
-<li><strong>Gemini:</strong> ajudou no documento de design original e na organização das ideias.</li>
-<li><strong>Publicação:</strong> o exe sai neste repositório, em <a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases">Releases</a>.</li>
-</ul></div>
-</div>
-</div></section>
-</main>
+      function updateGlow() {
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollRatio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        const extra = Math.min(0.28, bonusSparks * 0.08);
+        const effectiveGlow = Math.min(1, scrollRatio + extra);
 
-<footer><div class="dentro">
-<p>Quest for Fire, de Victor. Página atualizada em 27/12/2026.</p>
-<p>Créditos: pacotes HAS e MAS de Aleksandr Makarov (<a href="https://www.patreon.com/iknowkingrabbit">@IknowKingRabbit</a>); ícones e interface de <a href="https://franuka.itch.io/">Franuka</a> (ícones em CC BY 4.0). Fontes Jersey 15 e Atkinson Hyperlegible, licença OFL. As imagens desta página não podem ser reutilizadas em outros projetos.</p>
-</div></footer>
+        root.style.setProperty('--glow', effectiveGlow.toFixed(3));
+        progressFill.style.width = (scrollRatio * 100).toFixed(1) + '%';
+        glowReadout.textContent = 'Brilho ' + Math.round(scrollRatio * 100) + '%';
 
-<script>
-{
-const fotos=[...document.querySelectorAll('#fotos img')],aviso=document.getElementById('aviso'),levar=document.getElementById('levar'),apagar=document.getElementById('apagar');
-const textos=['Nenhum brilho na torre. Só a taverna tem luz.','1 brilho. O Lojista abriu a barraca, e a torre ganhou um andaime.','2 brilhos. O oeste da cidade se acendeu.','3 brilhos. A Ferraria abriu, e todas as casas têm luz.','4 brilhos. A luz da torre ficou mais forte.','5 brilhos. A luz alcança a cidade inteira.'];
-let total=0;
-function mostrar(n){
-  total=n;
-  for(const i of [n,n+1]){const f=fotos[i];if(f&&!f.src)f.src=f.dataset.src}
-  const nova=fotos[n],trocar=()=>{if(total===n)fotos.forEach((f,i)=>f.classList.toggle('acesa',i<=n))};
-  nova.complete?trocar():nova.onload=trocar;
-  aviso.textContent=textos[n];
-  levar.disabled=n===5;levar.textContent=n===5?'A torre está cheia':'Levar um brilho à torre';
-  apagar.disabled=n===0;
-}
-mostrar(0);
-levar.onclick=()=>mostrar(total+1);
-apagar.onclick=()=>{mostrar(0);levar.focus()};
+        if (campfireImg) {
+          const bright = 0.88 + Math.min(0.36, bonusSparks * 0.08);
+          const sat = 0.96 + Math.min(0.28, bonusSparks * 0.06);
+          campfireImg.style.filter = 'brightness(' + bright.toFixed(2) + ') saturate(' + sat.toFixed(2) + ')';
+        }
 
-const copiar=document.getElementById('copiar'),copiado=document.getElementById('copiado');
-copiar.onclick=async()=>{
-  const texto='Este é o estado do jogo Quest for Fire, copiado do site do projeto. Leia tudo antes de responder.\n\n'+document.getElementById('conteudo').innerText;
-  try{await navigator.clipboard.writeText(texto)}
-  catch{const c=document.createElement('textarea');c.value=texto;document.body.append(c);c.select();const deu=document.execCommand('copy');c.remove();
-    if(!deu){copiado.textContent='O navegador não deixou copiar. Selecione o texto da página com Ctrl+A e Ctrl+C.';return}}
-  copiado.textContent='Copiado. Agora é só colar na outra IA.';
-};
-}
-</script>
+        if (fireShadowMask) {
+          if (bonusSparks === 0) {
+            fireShadowMask.style.background = 'radial-gradient(circle at 50% 68%, rgba(8, 6, 8, 0.0) 0%, rgba(8, 6, 8, 0.20) 10%, rgba(7, 6, 9, 0.82) 22%, rgba(5, 5, 7, 0.96) 50%)';
+          } else if (bonusSparks === 1) {
+            fireShadowMask.style.background = 'radial-gradient(ellipse at 41% 54%, rgba(8, 6, 8, 0.0) 0%, rgba(8, 6, 8, 0.06) 22%, rgba(7, 6, 9, 0.68) 38%, rgba(5, 5, 7, 0.93) 60%)';
+          } else if (bonusSparks === 2) {
+            fireShadowMask.style.background = 'radial-gradient(ellipse at 45% 54%, rgba(8, 6, 8, 0.0) 0%, rgba(8, 6, 8, 0.05) 26%, rgba(7, 6, 9, 0.52) 44%, rgba(5, 5, 7, 0.86) 68%)';
+          } else {
+            const extraGlow = Math.min(0.16, (bonusSparks - 3) * 0.035);
+            fireShadowMask.style.background = 'radial-gradient(ellipse at 52% 54%, rgba(255, 174, 72, ' + extraGlow.toFixed(2) + ') 0%, rgba(8, 6, 8, 0.0) 40%, rgba(8, 6, 8, 0.14) 68%, rgba(5, 5, 7, 0.44) 100%)';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateGlow, { passive: true });
+      window.addEventListener('resize', updateGlow);
+      updateGlow();
+
+      // Interactive tavern class selection
+      const classCards = document.querySelectorAll('.class-card');
+
+      function selectClass(card) {
+        classCards.forEach(function (c) {
+          const isTarget = c === card;
+          c.classList.toggle('selected', isTarget);
+          c.classList.toggle('dimmed', !isTarget);
+          c.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+        });
+      }
+
+      classCards.forEach(function (card) {
+        card.addEventListener('click', function () { selectClass(card); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectClass(card);
+          }
+        });
+      });
+
+      // Interactive spark / hope simulator
+      const sparkDisplay = document.getElementById('spark-display');
+      const npcShop = document.getElementById('npc-shop');
+      const npcShopStatus = document.getElementById('npc-shop-status');
+      const npcSmith = document.getElementById('npc-smith');
+      const npcSmithStatus = document.getElementById('npc-smith-status');
+      const btnAdd = document.getElementById('btn-add-spark');
+      const btnReset = document.getElementById('btn-reset-spark');
+
+      function renderSparks() {
+        sparkDisplay.textContent = bonusSparks === 1
+          ? '1 brilho trazido'
+          : bonusSparks + ' brilhos trazidos';
+
+        const shopOpen = bonusSparks >= 1;
+        npcShop.classList.toggle('unlocked', shopOpen);
+        if (glowShop) glowShop.classList.toggle('lit', shopOpen);
+        npcShopStatus.innerHTML = shopOpen
+          ? '<strong>Aberto!</strong> A esperança voltou, e a barraca também.'
+          : 'Apagado: precisa de <strong>1 brilho</strong> para abrir a barraca.';
+
+        const smithOpen = bonusSparks >= 3;
+        npcSmith.classList.toggle('unlocked', smithOpen);
+        if (glowSmith) glowSmith.classList.toggle('lit', smithOpen);
+        npcSmithStatus.innerHTML = smithOpen
+          ? '<strong>Aberto!</strong> A forja está acesa de novo.'
+          : 'Sem esperança: precisa de <strong>3 brilhos</strong> para voltar a forjar.';
+
+        updateGlow();
+      }
+
+      btnAdd.addEventListener('click', function () {
+        if (bonusSparks < 5) {
+          bonusSparks += 1;
+          renderSparks();
+        }
+      });
+
+      btnReset.addEventListener('click', function () {
+        bonusSparks = 0;
+        renderSparks();
+      });
+
+      // Clima da cidade
+      const cityImg = document.getElementById('city-img');
+      const weatherBtns = document.querySelectorAll('.weather-btns button');
+
+      weatherBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          cityImg.src = 'img/fotos/cidade-' + btn.dataset.clima + '.webp';
+          cityImg.alt = 'A praça da cidade: ' + btn.textContent.toLowerCase();
+          weatherBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+        });
+      });
+
+      // Subtle rising embers canvas
+      const canvas = document.getElementById('ember-canvas');
+      const ctx = canvas.getContext('2d');
+      let embers = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createEmber(randomY) {
+        return {
+          x: Math.random() * canvas.width,
+          y: randomY ? Math.random() * canvas.height : canvas.height + Math.random() * 60,
+          size: 1.5 + Math.random() * 2.5,
+          speedY: 0.25 + Math.random() * 0.75,
+          drift: (Math.random() - 0.5) * 0.35,
+          alpha: 0.2 + Math.random() * 0.55
+        };
+      }
+
+      function initEmbers() {
+        resizeCanvas();
+        embers = [];
+        for (let i = 0; i < 42; i++) {
+          embers.push(createEmber(true));
+        }
+      }
+
+      function animateEmbers() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const scrollRatio = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
+        const intensity = 0.22 + scrollRatio * 0.78 + Math.min(0.25, bonusSparks * 0.08);
+
+        for (let i = 0; i < embers.length; i++) {
+          const e = embers[i];
+          e.y -= e.speedY * (0.7 + scrollRatio * 0.9);
+          e.x += e.drift;
+          if (e.y < -20 || e.x < -20 || e.x > canvas.width + 20) {
+            embers[i] = createEmber(false);
+          }
+          ctx.fillStyle = 'rgba(255, 180, 72, ' + Math.min(0.95, e.alpha * intensity).toFixed(3) + ')';
+          ctx.fillRect(Math.round(e.x), Math.round(e.y), e.size, e.size);
+        }
+        rafId = window.requestAnimationFrame(animateEmbers);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calmo) window.addEventListener('load', function () {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        initEmbers();
+        animateEmbers();
+      });
+    })();
+  </script>
 </body>
 </html>
