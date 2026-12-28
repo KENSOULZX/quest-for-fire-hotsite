@@ -140,13 +140,13 @@
 
     /* Capa e cena final: desenho em camadas */
     .capa { max-width: none; position: relative; overflow: hidden; padding: 0; isolation: isolate; min-height: min(100vh, 56.25vw); display: flex; align-items: center; background: #0b0b19; }
-    .capa > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 100%; z-index: -1; }
+    .capa > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 100%; z-index: -1; }
     .capa .frente { transform: translateY(calc(var(--sobe, 0) * 1px)); }
     .capa::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(0deg, #0a0812, rgba(10, 8, 18, 0)); z-index: -1; }
     .capa-texto { width: 100%; max-width: 1240px; margin: 0 auto; padding: 5rem 1.25rem 4rem; }
     .capa-texto > * { max-width: 430px; }
 
-    .logo { position: relative; width: min(100%, 380px); margin-bottom: 1.3rem; line-height: 0; }
+    .logo { position: relative; width: min(100%, 380px, 46vh); margin-bottom: 1.3rem; line-height: 0; }
     .logo img { width: 100%; height: auto; }
     .chama { background: url(img/logo-fogo.png) 0 0 / 600% 100%; image-rendering: pixelated; animation: fogo 0.75s steps(6) infinite; }
     .logo .chama { position: absolute; left: 43.1%; top: 73.2%; width: 11.2%; height: 22%; }
@@ -254,13 +254,16 @@
     .lugares b { color: #fff7ea; }
     .ficha-tecnica { margin-top: 1.6rem; color: #e6dccd; }
 
-    .fim { background: none; margin-top: 2rem; }
-    .fim > img { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%); }
+    /* O chão do desenho termina antes, e o rodapé fica em cima dele: assim a torre cabe na última tela. */
+    .fim { background: linear-gradient(0deg, #110f19 70px, transparent 70px); }
+    .capa.fim::after { display: none; }
+    .fim > img { top: 36px; height: calc(100% - 96px); }
+    .fim > img { -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%); mask-image: linear-gradient(180deg, transparent, #000 9%); }
     .fim .capa-texto h2 { font-size: clamp(2rem, 4.6vw, 3.3rem); }
 
-    footer { text-align: center; padding: 2rem 1.25rem 3rem; font-size: 0.86rem; color: #d3c5b2; background: #140b0a; }
+    footer { text-align: center; margin-top: -84px; padding: 0 1.25rem 1.1rem; font-size: 0.82rem; color: #d3c5b2; }
     footer a { color: var(--gold); }
-    footer p + p { margin-top: 0.4rem; }
+    footer p + p { margin-top: 0.2rem; }
 
     @media (max-width: 820px) {
       nav { display: none; }
@@ -273,10 +276,13 @@
       .passos li { clip-path: none; border-radius: 10px; padding: 0.7rem 1rem; }
       .mata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .mata .boneco { --e: 2 !important; }
-      .capa { min-height: 100svh; align-items: flex-start; padding: 0; }
-      .capa > img { object-position: 64% 100%; top: auto; bottom: 0; height: 62svh; }
-      .capa::before { content: ""; position: absolute; inset: 0 0 auto; height: 39svh; background: #0b0b19; z-index: -1; }
+      .capa { min-height: max(100svh, 740px); align-items: flex-start; padding: 0; }
+      .capa > img { object-position: 63% 100%; top: auto; bottom: 0; height: max(62svh, 459px); }
+      .capa::before { content: ""; position: absolute; inset: 0 0 auto; height: 40%; background: #0b0b19; z-index: -1; }
       .fim::before { display: none; }
+      .capa.fim { background: linear-gradient(0deg, #110f19 130px, transparent 130px); min-height: calc(max(100svh, 740px) + 120px); }
+      .capa.fim > img { top: auto; bottom: 120px; height: max(62svh, 459px); }
+      footer { margin-top: -112px; background: #110f19; }
       .capa > img.fundo { -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%); mask-image: linear-gradient(180deg, transparent, #000 14%); }
       .capa-texto { padding: 4.4rem 1.25rem 1rem; }
       .logo { width: 190px; margin-bottom: 0.8rem; }
@@ -324,8 +330,8 @@
 
   <main>
     <section class="capa" id="topo">
-      <img class="px fundo" src="img/arte/capa-apagada.webp" width="480" height="270" alt="Três heróis de costas, no alto de um morro, olham para uma cidade apagada. No alto da torre em ruínas brilha uma única estrela.">
-      <img class="px frente" src="img/arte/capa-frente.webp" width="480" height="270" alt="">
+      <img class="px fundo" src="img/arte/capa-apagada.webp" width="640" height="270" alt="Três heróis de costas, no alto de um morro, olham para uma cidade apagada. No alto da torre em ruínas brilha uma única estrela.">
+      <img class="px frente" src="img/arte/capa-frente.webp" width="640" height="270" alt="">
       <div class="capa-texto">
         <h1 class="logo"><img class="px" src="img/logo-letras.png" width="116" height="82" alt="Quest for Fire"><i class="chama"></i></h1>
         <p>A cidade se apagou. Junte seus heróis, entre no Bosque e traga o brilho de volta.</p>
@@ -481,8 +487,8 @@
     </section>
 
     <section class="capa fim" id="fim">
-      <img class="px fundo" src="img/arte/capa-acesa.webp" width="480" height="270" loading="lazy" alt="A mesma cidade, agora com todas as janelas acesas e a estrela da torre iluminando o céu.">
-      <img class="px" src="img/arte/capa-frente.webp" width="480" height="270" loading="lazy" alt="">
+      <img class="px fundo" src="img/arte/capa-acesa.webp" width="640" height="270" loading="lazy" alt="A mesma cidade, agora com todas as janelas acesas e a estrela da torre iluminando o céu.">
+      <img class="px" src="img/arte/capa-frente.webp" width="640" height="270" loading="lazy" alt="">
       <div class="capa-texto">
         <h2>Foi para isto que eles saíram</h2>
         <p>Agora é a sua vez de acender a primeira janela.</p>
