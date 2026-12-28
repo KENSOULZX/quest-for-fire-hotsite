@@ -8,3 +8,4 @@ Página de apresentação do jogo Quest for Fire, um roguelike RPG de combate au
 - `android/quest-for-fire-android.apk`: a versão de teste para Android. É o jogo montado, como o exe.
 - `img/arte/`: a capa e a praça da torre, desenhadas para o site com as peças do próprio jogo.
 - `img/sprites/`: a fila parada de cada monstro do jogo, e a versão `-shiny`, com a cor trocada.
+- `fonte/gotica.ttf`: a Jacquard 12, de licença livre (SIL OFL, em `fonte/gotica_licenca.txt`). Escreve os meses.
