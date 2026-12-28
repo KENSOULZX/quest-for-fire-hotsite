@@ -175,6 +175,41 @@
     .linha p { color: #d8cfc2; }
     .linha p + p { margin-top: 0.7rem; }
 
+    /* Fases */
+    .fase { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; }
+    .fase ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 1.2rem; }
+    .fase ol li { flex: 1 1 58px; text-align: center; font-weight: 800; font-size: 1.15rem; padding: 0.7rem 0; border-radius: 10px; color: #1b0f05; background: color-mix(in srgb, #ffc04a calc(100% - var(--n) * 12%), #b3200c); }
+    .fase ol li:last-child { background: #17111a; color: var(--gold); border: 1px dashed var(--amber); }
+    .fase p { max-width: 760px; color: #d8cfc2; }
+    .fase p + p { margin-top: 0.6rem; }
+
+    /* Itens e gemas */
+    .espolio { --cor: #7fc46c; --canto: transparent; padding: 1.8rem; }
+    .raridades { margin-bottom: 1.4rem; }
+    .raridades button { border-color: var(--r); color: var(--r); }
+    .raridades button[aria-pressed="true"] { background: var(--r); border-color: var(--r); color: #17101c; }
+    .itens { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.8rem; }
+    .card .itens li { padding: 0; font-size: 0.8rem; line-height: 1.25; text-align: center; }
+    .card .itens li::before { display: none; }
+    .vaga { position: relative; display: block; width: 88px; height: 88px; margin: 0 auto 0.45rem; background: #1a131c; border: 4px solid var(--cor); box-shadow: 0 0 0 2px var(--canto); }
+    .icone { display: block; width: 64px; height: 64px; background-size: 1400% 100%; background-position: calc(var(--i) * 100% / 13) 0; image-rendering: pixelated; }
+    .vaga .icone { position: absolute; left: 8px; top: 2px; }
+    .encaixes { position: absolute; left: 0; right: 0; bottom: 1px; display: flex; justify-content: center; }
+    .encaixes i { width: 13px; height: 13px; border: 2px solid var(--cor); background:
+      linear-gradient(var(--gema, transparent), var(--gema, transparent)) center / 3px 9px no-repeat,
+      linear-gradient(var(--gema, transparent), var(--gema, transparent)) center / 9px 3px no-repeat, #120c14; }
+    .gemas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.6rem 0 0.9rem; }
+    .gemas button { background: #1a131c; border: 2px solid rgba(255, 255, 255, 0.14); border-radius: 8px; padding: 6px; cursor: pointer; }
+    .gemas .icone { width: 48px; height: 48px; }
+    .gemas button[aria-pressed="true"] { border-color: var(--gold); }
+    .card #gema-texto { min-height: 1.7em; font-size: 1.02rem; }
+
+    /* Calendário */
+    @font-face { font-family: Gotica; src: url(fonte/gotica.ttf); font-display: swap; }
+    .meses { margin-top: 1.1rem; padding: 1.4rem 1.6rem; border-radius: var(--radius); background: #5b1a1f; border: 1px solid #8a3334; }
+    .meses ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.1rem 1.5rem; font-family: Gotica, serif; font-size: 1.9rem; line-height: 1.3; color: #efb9a4; }
+    .meses p { margin-top: 0.6rem; font-size: 0.95rem; color: #f3dcd0; }
+
     /* Bonecos: folha com 4 quadros numa linha */
     .boneco {
       display: block;
@@ -289,6 +324,9 @@
       .capa-texto p { font-size: 1.02rem; margin-bottom: 1rem; }
       .capa-texto .btn, .capa-texto .btn-2 { padding: 0.75rem 0.5rem; font-size: 0.82rem; }
       .capa-texto .nota { font-size: 0.82rem; margin: 0.7rem 0 0; }
+      .itens { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+      .espolio { padding: 1.2rem 0.9rem; }
+      .gemas .icone { width: 32px; height: 32px; }
       .lugares { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
       .lugares span { display: none; }
       .lugares figcaption { padding: 0.5rem 0.6rem; font-size: 0.85rem; }
@@ -319,6 +357,7 @@
         <a href="#jornada">A jornada</a>
         <a href="#herois">Heróis</a>
         <a href="#bosque">Bosque</a>
+        <a href="#espolio">Itens</a>
         <a href="#tempo">Dia e noite</a>
         <a href="#torre">A torre</a>
         <a href="#projeto">O projeto</a>
@@ -358,8 +397,8 @@
       <p class="lead">Cada caçada é diferente: os lugares e os monstros são sorteados na hora. O que você traz de volta fica.</p>
       <ol class="passos">
         <li>Taverna<span>junte o grupo</span></li>
-        <li>Cidade<span>prepare as bolsas</span></li>
-        <li>Bosque<span>vença as ondas</span></li>
+        <li>Cidade<span>prepare o grupo</span></li>
+        <li>Bosque<span>vença nove lutas</span></li>
         <li>Chefe<span>dispute o brilho</span></li>
         <li>Torre<span>acenda a cidade</span></li>
       </ol>
@@ -374,9 +413,9 @@
       <div class="linha">
         <img src="img/fotos/luta-cogumelos.webp" width="1280" height="720" loading="lazy" alt="Três heróis lutando contra dois Esporentos na Terra dos Cogumelos, com balões que mostram o estado de cada um">
         <div>
-          <h3>Decida até onde ir</h3>
-          <p>Entre um lugar e outro, a equipe para, come e pergunta: avançar ou voltar com o que já tem? No caminho pode haver um achado. Ou uma emboscada.</p>
-          <p>E perder não é o fim. Se todos caírem, a equipe perde parte da experiência daquela caçada, mas fica com o que juntou.</p>
+          <h3>Nove lutas e uma dúvida</h3>
+          <p>Cada caçada passa por nove cantos do Bosque, com uma luta em cada um. Depois da nona, talvez o chefe esteja esperando. Talvez não.</p>
+          <p>A equipe respira por alguns segundos e parte de novo sozinha, quantas vezes você quiser. Se todos caírem, perdem parte da experiência, mas ficam com o que juntaram.</p>
         </div>
       </div>
       <div class="linha">
@@ -385,6 +424,12 @@
           <h3>Transforme sobra em aço</h3>
           <p>Couro, seda e minério viram armas e armaduras nas mãos do Ferreiro. Na barraca do Lojista há poções, e no quadro da praça, pedidos dos moradores.</p>
         </div>
+      </div>
+      <div class="fase">
+        <h3>Sete fases até a saída do Bosque</h3>
+        <ol aria-label="Fases do Bosque"><li style="--n:0">1-1</li><li style="--n:1">1-2</li><li style="--n:2">1-3</li><li style="--n:3">1-4</li><li style="--n:4">1-5</li><li style="--n:5">1-6</li><li style="--n:6">1-7</li><li>?</li></ol>
+        <p>A cada fase, os mesmos rostos voltam mais fortes, e no meio do caminho aparecem outros. Quem vence a sétima já avista a Montanha.</p>
+        <p>E o Bosque? Ele muda de nome, e de humor.</p>
       </div>
     </section>
 
@@ -427,6 +472,54 @@
       </div>
     </section>
 
+    <section id="espolio">
+      <h2>O Bosque também veste</h2>
+      <p class="lead">Casca, raiz, espinho e folha viram armadura e arma, umas para quem luta de perto ou de arco, outras para quem mexe com magia. É raro cair uma. Escolha uma raridade e depois uma gema.</p>
+      <div class="card espolio" id="pecas">
+        <div class="botoes raridades" role="group" aria-label="Raridade">
+          <button type="button" class="btn-2" style="--r:#7fc46c" data-encaixes="1" aria-pressed="true">Plebeu</button>
+          <button type="button" class="btn-2" style="--r:#6aa8ff" data-encaixes="2" aria-pressed="false">Vassalo</button>
+          <button type="button" class="btn-2" style="--r:#cf8fff" data-encaixes="3" aria-pressed="false">Régio</button>
+          <button type="button" class="btn-2" style="--r:#e8b04a" data-encaixes="4" aria-pressed="false">Insepulto</button>
+          <button type="button" class="btn-2" style="--r:#9a78ff" data-encaixes="5" aria-pressed="false">Eclipse</button>
+          <button type="button" class="btn-2" style="--r:#fff0a0" data-encaixes="6" aria-pressed="false">Primeira Chama</button>
+        </div>
+        <ul class="itens">
+          <li><span class="vaga"><i class="icone" style="--i:0;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Elmo de Casca</li>
+          <li><span class="vaga"><i class="icone" style="--i:1;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Peitoral de Raízes</li>
+          <li><span class="vaga"><i class="icone" style="--i:2;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Calça de Folhas</li>
+          <li><span class="vaga"><i class="icone" style="--i:3;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Botas de Musgo</li>
+          <li><span class="vaga"><i class="icone" style="--i:4;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Espada de Espinho</li>
+          <li><span class="vaga"><i class="icone" style="--i:5;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Escudo de Casca</li>
+          <li><span class="vaga"><i class="icone" style="--i:6;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Arco de Galho Vivo</li>
+          <li><span class="vaga"><i class="icone" style="--i:7;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Capuz de Folhas</li>
+          <li><span class="vaga"><i class="icone" style="--i:8;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Robe da Floresta</li>
+          <li><span class="vaga"><i class="icone" style="--i:9;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Calça de Cipó</li>
+          <li><span class="vaga"><i class="icone" style="--i:10;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Sandálias de Raiz</li>
+          <li><span class="vaga"><i class="icone" style="--i:11;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Cajado de Seiva</li>
+          <li><span class="vaga"><i class="icone" style="--i:12;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Anel de Cipó</li>
+          <li><span class="vaga"><i class="icone" style="--i:13;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Colar de Semente</li>
+        </ul>
+        <div class="gemas" role="group" aria-label="Gemas">
+          <button type="button" data-cor="#cf3f43" data-frase="Quente, como se tivesse acabado de sair da carne." aria-label="Granada Rubra" aria-pressed="false"><i class="icone" style="--i:0;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#3f74cf" data-frase="Todo som perto dela fica mais longe." aria-label="Safira Muda" aria-pressed="false"><i class="icone" style="--i:1;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#dcae35" data-frase="Nunca está no bolso em que você a deixou." aria-label="Topázio Ligeiro" aria-pressed="false"><i class="icone" style="--i:2;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#42ab74" data-frase="Fecha feridas no tempo dela." aria-label="Jade Paciente" aria-pressed="false"><i class="icone" style="--i:3;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#9656cf" data-frase="Termina as suas frases antes de você." aria-label="Ametista Sussurrante" aria-pressed="false"><i class="icone" style="--i:4;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#dc7430" data-frase="O que estava preso dentro já saiu." aria-label="Âmbar Rachado" aria-pressed="false"><i class="icone" style="--i:5;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#e07b9b" data-frase="Bate uma vez por dia. Conte." aria-label="Coração de Quartzo" aria-pressed="false"><i class="icone" style="--i:6;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#4db4c4" data-frase="Uma gota de um mar que secou." aria-label="Água-Marinha" aria-pressed="false"><i class="icone" style="--i:7;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#9db548" data-frase="Vira sozinha para o que se mexe." aria-label="Olho de Gato" aria-pressed="false"><i class="icone" style="--i:8;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#b5433f" data-frase="Tem sede." aria-label="Pedra Sanguínea" aria-pressed="false"><i class="icone" style="--i:9;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#8d8aa0" data-frase="Ninguém conseguiu lapidar o último lado." aria-label="Ônix Teimoso" aria-pressed="false"><i class="icone" style="--i:10;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#f3ece2" data-frase="Guarda o que os mortos aprenderam." aria-label="Pérola da Memória" aria-pressed="false"><i class="icone" style="--i:11;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#b59348" data-frase="Não é ouro, mas chama ouro." aria-label="Pirita" aria-pressed="false"><i class="icone" style="--i:12;background-image:url(img/sprites/gemas.png)"></i></button>
+          <button type="button" data-cor="#f3d9ee" data-frase="O dono anterior perdeu tudo, menos ela." aria-label="Opala da Sorte" aria-pressed="false"><i class="icone" style="--i:13;background-image:url(img/sprites/gemas.png)"></i></button>
+        </div>
+        <p id="gema-texto" aria-live="polite">Uma peça plebeia tem um encaixe só. As mais raras têm até seis.</p>
+      </div>
+    </section>
+
     <section id="tempo">
       <h2>A cidade não para quando você sai</h2>
       <p class="lead">Cada caçada leva tempo. Quando a equipe volta, pode ser outro dia, e a rua já não é a mesma que ela deixou.</p>
@@ -434,6 +527,10 @@
         <figure class="momento"><img class="px" src="img/arte/rua-dia.webp" width="176" height="99" loading="lazy" alt="A rua de dia, com moradores conversando e o Lojista na barraca"><figcaption><h3>De dia</h3><p>Os moradores saem, passeiam e param para conversar.</p></figcaption></figure>
         <figure class="momento"><img class="px" src="img/arte/rua-noite.webp" width="176" height="99" loading="lazy" alt="A mesma rua de noite, com as janelas acesas e só um guarda andando"><figcaption><h3>De noite</h3><p>As janelas acendem, e aos poucos cada um vai para casa. Os guardas ficam.</p></figcaption></figure>
         <figure class="momento"><img class="px" src="img/arte/rua-chuva.webp" width="176" height="99" loading="lazy" alt="A mesma rua na chuva, com a barraca vazia e a loja acesa"><figcaption><h3>Na chuva</h3><p>O Lojista larga a barraca e atende dentro da loja.</p></figcaption></figure>
+      </div>
+      <div class="meses">
+        <ol aria-label="Os doze meses"><li>Capramor</li><li>Umbrágua</li><li>Abissário</li><li>Arietor</li><li>Tauragor</li><li>Geminária</li><li>Cancrávia</li><li>Leonfyr</li><li>Vespérgia</li><li>Libranox</li><li>Escorvane</li><li>Sagivorn</li></ol>
+        <p>São doze meses, um para cada signo. Não cobram nada de você: só contam há quanto tempo a cidade espera.</p>
       </div>
     </section>
 
@@ -461,22 +558,22 @@
       <p class="lead">Quest for Fire é o primeiro jogo do Victor, estudante de Análise e Desenvolvimento de Sistemas. É feito em Godot, e cada versão nova sai aqui.</p>
       <div class="grid-3">
         <div class="card"><h3>Já dá para jogar</h3><ul>
-          <li>Da taverna até o chefe do Bosque</li>
+          <li>O Bosque inteiro, e a versão difícil dele</li>
           <li>Cidade com loja, ferraria, quartel e moradores</li>
-          <li>3 classes e 34 habilidades</li>
-          <li>13 lugares e 21 receitas de forja</li>
-          <li>Dia, noite, chuva e neve</li>
+          <li>3 classes, 34 habilidades e nível até 99</li>
+          <li>Seis raridades e 14 gemas</li>
+          <li>Windows e Android</li>
         </ul></div>
         <div class="card"><h3>Em ajuste agora</h3><ul>
-          <li>Um jeito simples de contar os dias</li>
-          <li>Efeitos e sons de cada habilidade</li>
-          <li>Quadro de missões e baú refeitos</li>
-          <li>Dificuldade mais justa no começo</li>
+          <li>Força dos monstros em cada fase</li>
+          <li>A chance de cair cada peça</li>
+          <li>Janelas do jogo num estilo só</li>
+          <li>Toque na tela do celular</li>
         </ul></div>
         <div class="card depois"><h3>Mais para a frente</h3><ul>
           <li>Três novos lugares de caça</li>
-          <li>Classes que evoluem e se combinam</li>
-          <li>Preparo de comida e de poções</li>
+          <li>Novas classes</li>
+          <li>O nível 100, trancado por uma história</li>
         </ul></div>
       </div>
       <div class="grid-3 lugares">
@@ -567,6 +664,26 @@
         const raro = botaoShiny.getAttribute('aria-pressed') !== 'true';
         botaoShiny.setAttribute('aria-pressed', raro);
         vestir(raro);
+      });
+
+      // Itens: a raridade muda a borda e os encaixes, a gema pinta a cruz dentro deles
+      const pecas = el('pecas');
+      const raridades = pecas.querySelectorAll('.raridades button');
+      function vestirPecas(b) {
+        marcar(raridades, b);
+        pecas.style.setProperty('--cor', b.style.getPropertyValue('--r'));
+        pecas.style.setProperty('--canto', b.dataset.encaixes === '6' ? '#fff' : 'transparent');
+        pecas.querySelectorAll('.encaixes').forEach(function (e) { e.innerHTML = '<i></i>'.repeat(b.dataset.encaixes); });
+      }
+      raridades.forEach(function (b) { b.addEventListener('click', function () { vestirPecas(b); }); });
+      vestirPecas(raridades[0]);
+      const gemas = pecas.querySelectorAll('.gemas button');
+      gemas.forEach(function (b) {
+        b.addEventListener('click', function () {
+          marcar(gemas, b);
+          pecas.style.setProperty('--gema', b.dataset.cor);
+          el('gema-texto').innerHTML = '<strong>' + b.getAttribute('aria-label') + '.</strong> ' + b.dataset.frase;
+        });
       });
 
       // A torre
