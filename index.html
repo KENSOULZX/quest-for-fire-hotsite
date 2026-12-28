@@ -153,6 +153,8 @@
     @keyframes fogo { to { background-position: 120% 0; } }
     .capa-texto p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: #f3eadc; margin-bottom: 1.6rem; line-height: 1.5; }
 
+    .capa-texto .nota { font-size: 0.88rem; color: #d3c9bb; margin: 0.9rem 0 0; }
+
     /* Jornada */
     .passos { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 3rem; }
     .passos li {
@@ -272,13 +274,15 @@
       .mata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .mata .boneco { --e: 2 !important; }
       .capa { min-height: 100svh; align-items: flex-start; padding: 0; }
-      .capa > img { object-position: 64% 100%; top: auto; bottom: 0; height: 68svh; }
-      .capa::before { content: ""; position: absolute; inset: 0 0 auto; height: 33svh; background: #0b0b19; z-index: -1; }
+      .capa > img { object-position: 64% 100%; top: auto; bottom: 0; height: 62svh; }
+      .capa::before { content: ""; position: absolute; inset: 0 0 auto; height: 39svh; background: #0b0b19; z-index: -1; }
       .fim::before { display: none; }
       .capa > img.fundo { -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%); mask-image: linear-gradient(180deg, transparent, #000 14%); }
       .capa-texto { padding: 4.4rem 1.25rem 1rem; }
       .logo { width: 190px; margin-bottom: 0.8rem; }
       .capa-texto p { font-size: 1.02rem; margin-bottom: 1rem; }
+      .capa-texto .btn, .capa-texto .btn-2 { padding: 0.75rem 0.65rem; font-size: 0.84rem; }
+      .capa-texto .nota { font-size: 0.82rem; margin: 0.7rem 0 0; }
       .lugares { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
       .lugares span { display: none; }
       .lugares figcaption { padding: 0.5rem 0.6rem; font-size: 0.85rem; }
@@ -327,8 +331,9 @@
         <p>A cidade se apagou. Junte seus heróis, entre no Bosque e traga o brilho de volta.</p>
         <div class="botoes">
           <a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="btn">Baixar para Windows</a>
-          <a href="#historia" class="btn-2">Conhecer o jogo</a>
+          <a href="LINK_APK" class="btn-2">Testar no Android</a>
         </div>
+        <p class="nota">Android: versão de teste, para celular de 64 bits com Android 7 ou mais novo.</p>
       </div>
     </section>
 
@@ -481,7 +486,11 @@
       <div class="capa-texto">
         <h2>Foi para isto que eles saíram</h2>
         <p>Agora é a sua vez de acender a primeira janela.</p>
-        <a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="btn">Baixar para Windows</a>
+        <div class="botoes">
+          <a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="btn">Baixar para Windows</a>
+          <a href="LINK_APK" class="btn-2">Testar no Android</a>
+        </div>
+        <p class="nota">No celular, abra o arquivo baixado e aceite instalar de fonte desconhecida. É uma versão de teste: o jogo ainda está sendo ajustado para tela de toque.</p>
       </div>
     </section>
   </main>
