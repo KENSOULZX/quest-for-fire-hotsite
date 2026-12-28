@@ -219,9 +219,9 @@
       list-style: none;
     }
     .mata li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
+    /* No jogo o chão fica 8 pixels abaixo do centro do quadro. Isto alinha os pés de todos. */
+    .mata .boneco { margin-bottom: calc((11 - var(--l) / 2) * var(--e) * 1px); }
     .mata li span { min-height: 2.5em; margin-top: 0.4rem; }
-    /* Enquanto os sprites novos não chegam: só a sombra de cada um. Tire a classe "sombras" para revelar. */
-    .sombras .boneco { filter: brightness(0) drop-shadow(0 0 5px rgba(255, 176, 74, 0.55)); }
 
     /* Relógio */
     .tempo { display: grid; grid-template-columns: 300px 1fr; gap: 2.4rem; align-items: center; padding: 2rem; }
@@ -274,7 +274,7 @@
       .passos li { clip-path: none; border-radius: 10px; padding: 0.7rem 1rem; }
       .relogio { max-width: 240px; margin: 0 auto; }
       .mata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .mata .boneco { --e: 2.5 !important; }
+      .mata .boneco { --e: 2 !important; }
       .capa { min-height: 100svh; align-items: flex-start; padding: 0; }
       .capa > img { object-position: 64% 100%; top: auto; bottom: 0; height: 68svh; }
       .capa::before { content: ""; position: absolute; inset: 0 0 auto; height: 33svh; background: #0b0b19; z-index: -1; }
@@ -365,7 +365,7 @@
         </div>
       </div>
       <div class="linha">
-        <img src="img/fotos/luta-mata-fechada.webp" width="1280" height="720" loading="lazy" alt="Três heróis lutando na mata, com as barras de vida na parte de baixo">
+        <img src="img/fotos/luta-cogumelos.webp" width="1280" height="720" loading="lazy" alt="Três heróis lutando contra dois Esporentos na Terra dos Cogumelos, com balões que mostram o estado de cada um">
         <div>
           <h3>Decida até onde ir</h3>
           <p>Entre um lugar e outro, a equipe para, come e pergunta: avançar ou voltar com o que já tem? No caminho pode haver um achado. Ou uma emboscada.</p>
@@ -399,7 +399,7 @@
     <section id="bosque">
       <h2>Tem alguém no Bosque</h2>
       <p class="lead">O riacho, o cemitério, o pântano, o círculo de pedras. Cada canto tem os seus moradores, e nem todos gostam de visita.</p>
-      <ul class="mata sombras" id="mata">
+      <ul class="mata" id="mata">
         <li><i class="boneco" data-bicho="goblin"></i><span>Goblin</span></li>
         <li><i class="boneco" data-bicho="fada"></i><span>Fada Azul</span></li>
         <li><i class="boneco" data-bicho="cervo"></i><span>Cervo</span></li>
@@ -416,7 +416,7 @@
       <div class="card" style="margin-top: 1.1rem;">
         <h3>Um em 4.096</h3>
         <p>É a chance de um monstro aparecer com outra cor, soltando fagulhas. Se você vir um, conte para alguém: é bem possível que ninguém acredite.</p>
-        <button type="button" class="btn-2" id="ver-shiny" aria-pressed="false" style="margin-top: 0.9rem;" hidden>Ver as cores raras</button>
+        <button type="button" class="btn-2" id="ver-shiny" aria-pressed="false" style="margin-top: 0.9rem;">Ver as cores raras</button>
       </div>
     </section>
 
@@ -482,7 +482,7 @@
           <li>Calendário, clima e cansaço</li>
         </ul></div>
         <div class="card"><h3>Na bancada agora</h3><ul>
-          <li>Monstros redesenhados, com mais vida</li>
+          <li>Monstros redesenhados, mais orgânicos</li>
           <li>Efeitos próprios para cada habilidade</li>
           <li>Letras mais fáceis de ler</li>
           <li>Dificuldade mais justa no começo</li>
@@ -573,7 +573,6 @@
         });
       }
       vestir(false);
-      botaoShiny.hidden = mata.classList.contains('sombras');
       botaoShiny.addEventListener('click', function () {
         const raro = botaoShiny.getAttribute('aria-pressed') !== 'true';
         botaoShiny.setAttribute('aria-pressed', raro);
