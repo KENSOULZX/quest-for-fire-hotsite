@@ -196,6 +196,13 @@
     .vaga { position: relative; display: block; width: 88px; height: 88px; margin: 0 auto 0.45rem; background: #1a131c; border: 4px solid var(--cor); box-shadow: 0 0 0 2px var(--canto); }
     .icone { display: block; width: 64px; height: 64px; background-size: 1400% 100%; background-position: calc(var(--i) * 100% / 13) 0; image-rendering: pixelated; }
     .vaga .icone { position: absolute; left: 8px; top: 2px; }
+    .arsenal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.7rem; margin-bottom: 1.2rem; }
+    .arsenal button { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.8rem 0.3rem; font: inherit; font-size: 0.85rem; color: var(--text); background: #1a131c; border: 2px solid #3a2d3c; border-radius: 10px; cursor: pointer; }
+    .arsenal button:hover, .arsenal button[aria-pressed="true"] { border-color: var(--amber); }
+    .arsenal small { font-size: 0.78rem; opacity: 0.65; }
+    .arsenal .icone, .lagrima .icone { background-image: url(img/sprites/armas.png); background-size: 1300% 100%; background-position: calc(var(--i) * 100% / 12) 0; }
+    .lagrima { display: flex; align-items: center; gap: 0.8rem; }
+    .lagrima .icone { --i: 12; flex: none; width: 48px; height: 48px; }
     .espolio li small { display: block; margin-top: 0.1rem; font-size: 0.78rem; opacity: 0.65; }
     .encaixes { position: absolute; left: 0; right: 0; bottom: 1px; display: flex; justify-content: center; }
     .encaixes i { width: 13px; height: 13px; border: 2px solid var(--cor); background:
@@ -329,6 +336,7 @@
       .capa-texto .nota { font-size: 0.82rem; margin: 0.7rem 0 0; }
       .itens { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
       .espolio { padding: 1.2rem 0.9rem; }
+      .arsenal { grid-template-columns: repeat(2, 1fr); }
       .gemas .icone { width: 32px; height: 32px; }
       .lugares { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
       .lugares span { display: none; }
@@ -401,7 +409,7 @@
       <ol class="passos">
         <li>Taverna<span>junte o grupo</span></li>
         <li>Cidade<span>prepare o grupo</span></li>
-        <li>Bosque<span>vença nove lutas</span></li>
+        <li>Bosque<span>atravesse nove cantos</span></li>
         <li>Chefe<span>dispute o brilho</span></li>
         <li>Torre<span>acenda a cidade</span></li>
       </ol>
@@ -414,11 +422,11 @@
         </div>
       </div>
       <div class="linha">
-        <img src="img/fotos/luta-cogumelos.webp" width="1280" height="720" loading="lazy" alt="Três heróis lutando contra dois Esporentos na Terra dos Cogumelos, com balões que mostram o estado de cada um">
+        <img src="img/fotos/luta-cogumelos.webp" width="1280" height="720" loading="lazy" alt="Três heróis lutando na Terra dos Cogumelos. O Escudeiro gira o golpe com uma espada em chamas, e um dos monstros pega fogo.">
         <div>
-          <h3>Nove lutas e uma dúvida</h3>
-          <p>Cada caçada passa por nove cantos do Bosque, com uma luta em cada um. Depois da nona, talvez o chefe esteja esperando. Talvez não.</p>
-          <p>A equipe respira por alguns segundos e parte de novo sozinha, quantas vezes você quiser. Se todos caírem, perdem parte da experiência, mas ficam com o que juntaram.</p>
+          <h3>Nove cantos e uma dúvida</h3>
+          <p>Cada caçada passa por nove cantos do Bosque. Em cada um, os monstros vêm em ondas: às vezes uma, às vezes três. Depois do nono, talvez um chefe esteja esperando. Talvez não.</p>
+          <p>Ferida não fecha sozinha. Há descanso a cada três cantos, mas ele nunca cura tudo: só a cidade cura. A equipe segue caçada após caçada, até você mandar voltar. Se todos caírem, perdem parte da experiência, mas ficam com o que juntaram.</p>
         </div>
       </div>
       <div class="linha">
@@ -426,12 +434,13 @@
         <div>
           <h3>Transforme sobra em aço</h3>
           <p>Couro, seda e minério viram armas e armaduras nas mãos do Ferreiro. Na barraca do Lojista há poções, e no quadro da praça, pedidos dos moradores.</p>
+          <p class="lagrima"><i class="icone"></i><span><strong>Lágrima de Fênix.</strong> Ainda está quente. Quem cai abre os olhos.</span></p>
         </div>
       </div>
       <div class="fase">
         <h3>Sete fases até a saída do Bosque</h3>
         <ol aria-label="Fases do Bosque"><li style="--n:0">1-1</li><li style="--n:1">1-2</li><li style="--n:2">1-3</li><li style="--n:3">1-4</li><li style="--n:4">1-5</li><li style="--n:5">1-6</li><li style="--n:6">1-7</li><li>?</li></ol>
-        <p>A cada fase, os mesmos rostos voltam mais fortes, e no meio do caminho aparecem outros. Quem vence a sétima já avista a Montanha.</p>
+        <p>A cada fase, os mesmos rostos voltam mais fortes, e no meio do caminho aparecem outros. Outros chefes rondam o caminho, mas quem guarda a saída só espera na última. Vença e você avista a Montanha.</p>
         <p>E o Bosque? Ele muda de nome, e de humor.</p>
       </div>
     </section>
@@ -523,6 +532,28 @@
       </div>
     </section>
 
+    <section id="armas">
+      <h2>Armas que têm nome</h2>
+      <p class="lead">São 39, e o herói luta com a que está usando. Algumas queimam, envenenam ou gelam quem elas acertam, e essas o Ferreiro não sabe fazer. Escolha uma.</p>
+      <div class="card espolio">
+        <div class="arsenal" id="arsenal" role="group" aria-label="Armas">
+          <button type="button" data-frase="A colmeia nunca perdoou." aria-pressed="false"><i class="icone" style="--i:0"></i><b>Ferrão da Rainha</b><small>Adaga</small></button>
+          <button type="button" data-frase="A corda gruda em quem ela acerta." aria-pressed="false"><i class="icone" style="--i:1"></i><b>Fio da Aranha</b><small>Arco curto</small></button>
+          <button type="button" data-frase="Risca o escuro antes de cair." aria-pressed="false"><i class="icone" style="--i:2"></i><b>Cometa</b><small>Besta</small></button>
+          <button type="button" data-frase="Nunca derreteu. Nem perto do fogo." aria-pressed="false"><i class="icone" style="--i:3"></i><b>Sincelo</b><small>Cajado</small></button>
+          <button type="button" data-frase="O último dono chamou o raio, e ele veio." aria-pressed="false"><i class="icone" style="--i:4"></i><b>Vara da Tempestade</b><small>Cajado</small></button>
+          <button type="button" data-frase="Ninguém sabe de que bicho era." aria-pressed="false"><i class="icone" style="--i:5"></i><b>Osso do Inverno</b><small>Clava</small></button>
+          <button type="button" data-frase="Fala pouco, e fica no sangue." aria-pressed="false"><i class="icone" style="--i:6"></i><b>Língua Bífida</b><small>Espada</small></button>
+          <button type="button" data-frase="Achada acesa numa cova funda." aria-pressed="false"><i class="icone" style="--i:7"></i><b>Fogo-Fátuo</b><small>Espada</small></button>
+          <button type="button" data-frase="Ainda morde." aria-pressed="false"><i class="icone" style="--i:8"></i><b>Mandíbula</b><small>Machado</small></button>
+          <button type="button" data-frase="Toca uma vez por pessoa." aria-pressed="false"><i class="icone" style="--i:9"></i><b>Dobre de Finados</b><small>Martelo</small></button>
+          <button type="button" data-frase="Quebrou uma vez, e ficou mais afiado." aria-pressed="false"><i class="icone" style="--i:10"></i><b>Estilhaço</b><small>Adaga</small></button>
+          <button type="button" data-frase="Quem a viu de perto não contou." aria-pressed="false"><i class="icone" style="--i:11"></i><b>Meia-Noite</b><small>Adaga</small></button>
+        </div>
+        <p id="arma-texto" aria-live="polite">Cada uma já foi de alguém.</p>
+      </div>
+    </section>
+
     <section id="tempo">
       <h2>A cidade não para quando você sai</h2>
       <p class="lead">Cada caçada leva tempo. Quando a equipe volta, pode ser outro dia, e a rua já não é a mesma que ela deixou.</p>
@@ -564,7 +595,7 @@
           <li>O Bosque inteiro, e a versão difícil dele</li>
           <li>Cidade com loja, ferraria, quartel e moradores</li>
           <li>3 classes, 34 habilidades e nível até 99</li>
-          <li>Seis raridades e 14 gemas</li>
+          <li>39 armas, seis raridades e 14 gemas</li>
           <li>Windows e Android</li>
         </ul></div>
         <div class="card"><h3>Em ajuste agora</h3><ul>
@@ -635,13 +666,13 @@
       function quando(data) {
         const dia = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
         const dias = Math.round((dia(new Date()) - dia(data)) / 86400000);
-        if (dias <= 0) return 'hoje';
+        if (dias <= 0) return 'hoje às ' + data.getHours() + 'h' + String(data.getMinutes()).padStart(2, '0');
         if (dias === 1) return 'ontem';
         return 'em ' + data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
       }
       function mostrarVersao(jogo, versao, data) {
         document.querySelectorAll('[data-jogo="' + jogo + '"]').forEach(function (s) {
-          s.textContent = versao + ' · atualizado ' + quando(new Date(data));
+          s.textContent = versao + ' · atualizado ' + quando(new Date(data)).replace(/ /g, '\u00a0');
         });
       }
       lerJson('https://api.github.com/repos/KENSOULZX/quest-for-fire-hotsite/releases/latest')
@@ -706,6 +737,14 @@
       }
       raridades.forEach(function (b) { b.addEventListener('click', function () { vestirPecas(b); }); });
       vestirPecas(raridades[0]);
+
+      const armas = document.querySelectorAll('#arsenal button');
+      armas.forEach(function (b) {
+        b.addEventListener('click', function () {
+          marcar(armas, b);
+          el('arma-texto').innerHTML = '<strong>' + b.querySelector('b').textContent + '.</strong> ' + b.dataset.frase;
+        });
+      });
       const gemas = pecas.querySelectorAll('.gemas button');
       gemas.forEach(function (b) {
         b.addEventListener('click', function () {
