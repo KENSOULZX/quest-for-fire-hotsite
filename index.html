@@ -395,7 +395,7 @@
 
     <section id="historia">
       <h2>Uma cidade que esqueceu como é a luz</h2>
-      <p class="lead">Não se vê nem a própria mão. O Lojista fechou a barraca, a forja esfriou e ninguém mais sai de casa. Só as fogueiras resistem. De uma delas, no salão da taverna, salta uma faísca, e é com ela que a sua história começa.</p>
+      <p class="lead">Não se vê nem a própria mão. O Lojista fechou a barraca, o Ferreiro foi buscar minério e não voltou, e ninguém mais sai de casa. Só as fogueiras resistem. De uma delas, no salão da taverna, salta uma faísca, e é com ela que a sua história começa.</p>
       <div class="grid-3">
         <div class="card"><h3>Que jogo é este</h3><p>Um roguelike RPG de combate automático, em pixel art. Você monta o grupo e faz as escolhas. Na hora da luta, eles se viram.</p></div>
         <div class="card"><h3>De onde vem a ideia</h3><p>O clima sombrio lembra Mina the Hollower. O jeito de crescer com um grupo de classes vem de Final Fantasy Tactics.</p></div>
@@ -417,8 +417,8 @@
         <img src="img/fotos/taverna.webp" width="1280" height="720" loading="lazy" alt="A taverna à luz de velas, com o taverneiro no balcão">
         <div>
           <h3>Comece pela taverna</h3>
-          <p>Escolha o primeiro herói e dê um nome a ele. Outros se juntam depois, e até três saem juntos para caçar.</p>
-          <p>Mais tarde, o quartel abre as portas com novos guerreiros para contratar.</p>
+          <p>Três heróis esperam em volta do fogo, e só um sai com você no começo. Escolha bem: quem fica para trás não espera para sempre.</p>
+          <p>Com o tempo o grupo cresce, e até três caçam juntos.</p>
         </div>
       </div>
       <div class="linha">
@@ -430,11 +430,20 @@
         </div>
       </div>
       <div class="linha">
-        <img src="img/fotos/ferraria.webp" width="1280" height="720" loading="lazy" alt="O ferreiro ao lado da forja acesa">
+        <img src="img/fotos/quadro.webp" width="1280" height="720" loading="lazy" alt="O quadro de missões, com bilhetes que dizem o que caçar e quanto cada pedido paga">
         <div>
-          <h3>Transforme sobra em aço</h3>
-          <p>Couro, seda e minério viram armas e armaduras nas mãos do Ferreiro. Na barraca do Lojista há poções, e no quadro da praça, pedidos dos moradores.</p>
-          <p class="lagrima"><i class="icone"></i><span><strong>Lágrima de Fênix.</strong> Ainda está quente. Quem cai abre os olhos.</span></p>
+          <h3>Todo mundo precisa de alguma coisa</h3>
+          <p>A Moradora, a Anciã, os guardas, o General. Cada um tem um pedido, e novos aparecem conforme você avança no Bosque. Dá para levar três de cada vez.</p>
+          <p class="lagrima"><i class="icone"></i><span>Na barraca do Lojista há poções e a <strong>Lágrima de Fênix</strong>. Ainda está quente. Quem cai abre os olhos.</span></p>
+        </div>
+      </div>
+
+      <div class="linha">
+        <img src="img/fotos/ferraria.webp" width="1280" height="720" loading="lazy" alt="A cidade de noite: a barraca do Lojista iluminada e, ao lado, a ferraria fechada e escura">
+        <div>
+          <h3>A forja está fria</h3>
+          <p>Há poeira na bigorna e um bilhete preso na porta: “Fui à montanha buscar minério. Volto antes da neve.” A tinta já desbotou.</p>
+          <p>Guarde o couro, o minério e as gemas que achar. Só ele sabe o que fazer com isso.</p>
         </div>
       </div>
       <div class="fase">
@@ -486,7 +495,7 @@
 
     <section id="espolio">
       <h2>O Bosque também veste</h2>
-      <p class="lead">Casca, raiz, espinho e folha viram armadura e arma, umas para quem luta de perto ou de arco, outras para quem mexe com magia. É raro cair uma. Escolha uma raridade e depois uma gema.</p>
+      <p class="lead">Casca, raiz, espinho e folha viram armadura e arma, umas para quem luta de perto ou de arco, outras para quem mexe com magia. É raro cair uma. Escolha uma raridade e veja como cada gema ficaria.</p>
       <div class="card espolio" id="pecas">
         <div class="botoes raridades" role="group" aria-label="Raridade">
           <button type="button" class="btn-2" style="--r:#7fc46c" data-encaixes="1" aria-pressed="true">Plebeu</button>
@@ -528,7 +537,7 @@
           <button type="button" data-cor="#b59348" data-frase="Não é ouro, mas chama ouro." aria-label="Pirita" aria-pressed="false"><i class="icone" style="--i:12;background-image:url(img/sprites/gemas.png)"></i></button>
           <button type="button" data-cor="#f3d9ee" data-frase="O dono anterior perdeu tudo, menos ela." aria-label="Opala da Sorte" aria-pressed="false"><i class="icone" style="--i:13;background-image:url(img/sprites/gemas.png)"></i></button>
         </div>
-        <p id="gema-texto" aria-live="polite">Uma peça plebeia tem um encaixe só. As mais raras têm até seis.</p>
+        <p id="gema-texto" aria-live="polite">Uma peça plebeia tem um encaixe só, e as mais raras têm até seis. Prender uma gema é trabalho de ferreiro.</p>
       </div>
     </section>
 
@@ -564,22 +573,22 @@
       </div>
       <div class="meses">
         <ol aria-label="Os doze meses"><li>Capramor</li><li>Umbrágua</li><li>Abissário</li><li>Arietor</li><li>Tauragor</li><li>Geminária</li><li>Cancrávia</li><li>Leonfyr</li><li>Vespérgia</li><li>Libranox</li><li>Escorvane</li><li>Sagivorn</li></ol>
-        <p>São doze meses, um para cada signo. Não cobram nada de você: só contam há quanto tempo a cidade espera.</p>
+        <p>São doze meses, um para cada signo, e cada jogo novo começa num dia diferente. Eles não cobram nada de você: só contam há quanto tempo a cidade espera.</p>
       </div>
     </section>
 
     <section id="torre">
       <h2>Cada brilho acende um pedaço da cidade</h2>
-      <p class="lead">O brilho vem da caçada e vai para o alto da torre. Leve alguns e veja quem volta a ter esperança.</p>
+      <p class="lead">Cada lugar lá fora guarda um só, e ninguém o entrega sem lutar. Leve alguns para o alto da torre e veja quem volta a ter esperança.</p>
       <div class="cena">
         <div class="plano" id="plano">
-          <img class="px visivel" src="img/arte/praca-0.webp" width="320" height="168" alt="A praça no escuro. O Lojista e o Ferreiro esperam em volta da fogueira.">
+          <img class="px visivel" src="img/arte/praca-0.webp" width="320" height="168" alt="A praça no escuro. O Lojista e um guarda esperam em volta da fogueira.">
           <i class="chama"></i>
           <img class="px faisca" id="faisca" src="img/brilho.png" alt="">
         </div>
       </div>
       <div class="card painel">
-        <div aria-live="polite"><h3 id="brilhos">Nenhum brilho na torre</h3><p id="brilhos-texto">O Lojista e o Ferreiro dividem uma fogueira. Ninguém trabalha no escuro.</p></div>
+        <div aria-live="polite"><h3 id="brilhos">Nenhum brilho na torre</h3><p id="brilhos-texto">O Lojista e um guarda dividem uma fogueira. A ferraria está vazia.</p></div>
         <div class="botoes">
           <button type="button" class="btn" id="trazer">Trazer um brilho</button>
           <button type="button" class="btn-2" id="apagar">Apagar</button>
@@ -593,7 +602,7 @@
       <div class="grid-3">
         <div class="card"><h3>Já dá para jogar</h3><ul>
           <li>O Bosque inteiro, e a versão difícil dele</li>
-          <li>Cidade com loja, ferraria, quartel e moradores</li>
+          <li>Cidade com loja, moradores e quase 20 missões</li>
           <li>3 classes, 34 habilidades e nível até 99</li>
           <li>39 armas, seis raridades e 14 gemas</li>
           <li>Windows e Android</li>
@@ -605,7 +614,8 @@
           <li>Toque na tela do celular</li>
         </ul></div>
         <div class="card depois"><h3>Mais para a frente</h3><ul>
-          <li>Três novos lugares de caça</li>
+          <li>Três novos lugares de caça, a começar pela Montanha</li>
+          <li>A volta do Ferreiro, com a forja e os encaixes de gemas</li>
           <li>Novas classes</li>
           <li>O nível 100, trancado por uma história</li>
         </ul></div>
@@ -756,10 +766,10 @@
 
       // A torre
       const CENAS = [
-        ['Nenhum brilho na torre', 'O Lojista e o Ferreiro dividem uma fogueira. Ninguém trabalha no escuro.'],
+        ['Nenhum brilho na torre', 'O Lojista e um guarda dividem uma fogueira. A ferraria está vazia.'],
         ['1 brilho na torre', 'O Lojista vê a luz, sai de perto do fogo e abre a barraca de novo.'],
         ['2 brilhos na torre', 'A taverna e as casas daquele lado acendem as janelas.'],
-        ['3 brilhos na torre', 'O Ferreiro volta para a bigorna. A forja está quente outra vez.'],
+        ['3 brilhos na torre', 'As últimas casas se acendem. E que barulho é esse na bigorna?'],
         ['4 brilhos na torre', 'Tem gente na rua. Alguém até puxou conversa.'],
         ['5 brilhos na torre', 'A praça encheu, e o céu mudou de cor. A cidade lembrou como é a luz.']
       ];
