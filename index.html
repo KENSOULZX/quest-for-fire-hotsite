@@ -132,7 +132,7 @@
     .btn-2[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #1b0f05; }
     .botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .baixar { display: flex; flex-direction: column; gap: 0.4rem; text-align: center; }
-    .baixar small { width: 0; min-width: 100%; min-height: 1.3em; font-size: 0.75rem; line-height: 1.3; color: rgba(255, 255, 255, 0.62); text-shadow: 0 1px 3px #000; }
+    .baixar small { width: 0; min-width: 100%; min-height: 2.6em; white-space: pre-line; font-size: 0.75rem; line-height: 1.3; color: rgba(255, 255, 255, 0.62); text-shadow: 0 1px 3px #000; }
 
     a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
@@ -676,13 +676,14 @@
       function quando(data) {
         const dia = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
         const dias = Math.round((dia(new Date()) - dia(data)) / 86400000);
-        if (dias <= 0) return 'hoje às ' + data.getHours() + 'h' + String(data.getMinutes()).padStart(2, '0');
-        if (dias === 1) return 'ontem';
-        return 'em ' + data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        const hora = ' às ' + data.getHours() + 'h' + String(data.getMinutes()).padStart(2, '0');
+        if (dias <= 0) return 'hoje' + hora;
+        if (dias === 1) return 'ontem' + hora;
+        return 'em ' + data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + hora;
       }
       function mostrarVersao(jogo, versao, data) {
         document.querySelectorAll('[data-jogo="' + jogo + '"]').forEach(function (s) {
-          s.textContent = versao + ' · atualizado ' + quando(new Date(data)).replace(/ /g, '\u00a0');
+          s.textContent = versao + ' · atualizado\n' + quando(new Date(data));
         });
       }
       lerJson('https://api.github.com/repos/KENSOULZX/quest-for-fire-hotsite/releases/latest')
