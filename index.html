@@ -131,6 +131,8 @@
     .btn-2:hover { border-color: var(--amber); }
     .btn-2[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #1b0f05; }
     .botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .baixar { display: flex; flex-direction: column; gap: 0.4rem; text-align: center; }
+    .baixar small { width: 0; min-width: 100%; min-height: 1.3em; font-size: 0.75rem; line-height: 1.3; color: rgba(255, 255, 255, 0.62); text-shadow: 0 1px 3px #000; }
 
     a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
@@ -376,8 +378,8 @@
         <h1 class="logo"><img class="px" src="img/logo-letras.png" width="116" height="82" alt="Quest for Fire"><i class="chama"></i></h1>
         <p>A cidade se apagou. Junte seus heróis, entre no Bosque e traga o brilho de volta.</p>
         <div class="botoes">
-          <a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="btn">Baixar para Windows</a>
-          <a href="android/quest-for-fire-android.apk" download class="btn-2">Baixar para Android</a>
+          <span class="baixar"><a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="btn">Baixar para Windows</a><small data-jogo="windows"></small></span>
+          <span class="baixar"><a href="android/quest-for-fire-android.apk" download class="btn-2">Baixar para Android</a><small data-jogo="android"></small></span>
         </div>
         <p class="nota">No celular: Android 7 ou mais novo, de 64 bits.</p>
       </div>
@@ -591,8 +593,8 @@
         <h2>Foi para isto que eles saíram</h2>
         <p>Agora é a sua vez de acender a primeira janela.</p>
         <div class="botoes">
-          <a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="btn">Baixar para Windows</a>
-          <a href="android/quest-for-fire-android.apk" download class="btn-2">Baixar para Android</a>
+          <span class="baixar"><a href="https://github.com/KENSOULZX/quest-for-fire-hotsite/releases/latest/download/quest-for-fire-windows.zip" class="btn">Baixar para Windows</a><small data-jogo="windows"></small></span>
+          <span class="baixar"><a href="android/quest-for-fire-android.apk" download class="btn-2">Baixar para Android</a><small data-jogo="android"></small></span>
         </div>
         <p class="nota">No celular, abra o arquivo baixado e aceite instalar de fonte desconhecida.</p>
       </div>
@@ -622,6 +624,32 @@
       window.addEventListener('resize', rolar);
       window.addEventListener('load', rolar);
       rolar();
+
+      // Versão e data de cada download. O Windows vem da última publicação no GitHub; o Android, do arquivo ao lado do APK.
+      function lerJson(url) {
+        return fetch(url, { cache: 'no-cache' }).then(function (r) {
+          if (!r.ok) throw new Error(url + ' respondeu ' + r.status);
+          return r.json();
+        });
+      }
+      function quando(data) {
+        const dia = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+        const dias = Math.round((dia(new Date()) - dia(data)) / 86400000);
+        if (dias <= 0) return 'hoje';
+        if (dias === 1) return 'ontem';
+        return 'em ' + data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      }
+      function mostrarVersao(jogo, versao, data) {
+        document.querySelectorAll('[data-jogo="' + jogo + '"]').forEach(function (s) {
+          s.textContent = versao + ' · atualizado ' + quando(new Date(data));
+        });
+      }
+      lerJson('https://api.github.com/repos/KENSOULZX/quest-for-fire-hotsite/releases/latest')
+        .then(function (p) { mostrarVersao('windows', p.name.match(/[\d.]+$/)[0], p.published_at); })
+        .catch(function (e) { console.error('Versão do Windows:', e); });
+      lerJson('android/versao.json')
+        .then(function (p) { mostrarVersao('android', p.versao, p.data); })
+        .catch(function (e) { console.error('Versão do Android:', e); });
 
       function marcar(botoes, escolhido) {
         botoes.forEach(function (b) { b.setAttribute('aria-pressed', b === escolhido ? 'true' : 'false'); });
