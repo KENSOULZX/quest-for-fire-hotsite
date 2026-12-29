@@ -676,9 +676,10 @@
       function quando(data) {
         const dia = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
         const dias = Math.round((dia(new Date()) - dia(data)) / 86400000);
-        if (dias <= 0) return 'hoje às ' + data.getHours() + 'h' + String(data.getMinutes()).padStart(2, '0');
-        if (dias === 1) return 'ontem';
-        return 'em ' + data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        const hora = ' às ' + data.getHours() + 'h' + String(data.getMinutes()).padStart(2, '0');
+        if (dias <= 0) return 'hoje' + hora;
+        if (dias === 1) return 'ontem' + hora;
+        return 'em ' + data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + hora;
       }
       function mostrarVersao(jogo, versao, data) {
         document.querySelectorAll('[data-jogo="' + jogo + '"]').forEach(function (s) {
