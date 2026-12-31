@@ -193,9 +193,14 @@
     .itens { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.8rem; }
     .card .itens li { padding: 0; font-size: 0.8rem; line-height: 1.25; text-align: center; }
     .card .itens li::before { display: none; }
-    .vaga { position: relative; display: block; width: 88px; height: 88px; margin: 0 auto 0.45rem; background: #1a131c; border: 4px solid var(--cor); box-shadow: 0 0 0 2px var(--canto); }
+    .vaga { position: relative; display: block; width: 88px; height: 88px; margin: 0 auto 0.45rem; background: #1a131c; border: 4px solid var(--cor); }
+    .vaga::before { content: ""; position: absolute; inset: -4px; background:
+      linear-gradient(var(--canto), var(--canto)) 0 0 / 8px 8px, linear-gradient(var(--canto), var(--canto)) 100% 0 / 8px 8px,
+      linear-gradient(var(--canto), var(--canto)) 0 100% / 8px 8px, linear-gradient(var(--canto), var(--canto)) 100% 100% / 8px 8px; background-repeat: no-repeat; }
+    .vaga::after { content: ""; position: absolute; inset: 0; background: #1a131c; }
+    .empireo .vaga { box-shadow: 0 0 0 2px #fff; }
     .icone { display: block; width: 64px; height: 64px; background-size: 1400% 100%; background-position: calc(var(--i) * 100% / 13) 0; image-rendering: pixelated; }
-    .vaga .icone { position: absolute; left: 8px; top: 2px; }
+    .vaga .icone { position: absolute; z-index: 1; left: 8px; top: 8px; }
     .arsenal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.7rem; margin-bottom: 1.2rem; }
     .arsenal button { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.8rem 0.3rem; font: inherit; font-size: 0.85rem; color: var(--text); background: #1a131c; border: 2px solid #3a2d3c; border-radius: 10px; cursor: pointer; }
     .arsenal button:hover, .arsenal button[aria-pressed="true"] { border-color: var(--amber); }
@@ -204,10 +209,17 @@
     .lagrima { display: flex; align-items: center; gap: 0.8rem; }
     .lagrima .icone { --i: 12; flex: none; width: 48px; height: 48px; }
     .espolio li small { display: block; margin-top: 0.1rem; font-size: 0.78rem; opacity: 0.65; }
-    .encaixes { position: absolute; left: 0; right: 0; bottom: 1px; display: flex; justify-content: center; }
+    /* As gemas fecham um quadrado no canto de baixo, à direita. Inscrição e bênção ficam na coluna ao lado, sem gema. */
+    .encaixes { position: absolute; z-index: 2; right: 2px; bottom: 2px; display: grid; grid-template: repeat(2, 13px) / repeat(3, 13px); gap: 1px; }
+    .encaixes i:nth-child(1) { grid-area: 2 / 3; }
+    .encaixes i:nth-child(2) { grid-area: 2 / 2; }
+    .encaixes i:nth-child(3) { grid-area: 1 / 3; }
+    .encaixes i:nth-child(4) { grid-area: 1 / 2; }
     .encaixes i { width: 13px; height: 13px; border: 2px solid var(--cor); background:
       linear-gradient(var(--gema, transparent), var(--gema, transparent)) center / 3px 9px no-repeat,
       linear-gradient(var(--gema, transparent), var(--gema, transparent)) center / 9px 3px no-repeat, #120c14; }
+    .encaixes i:nth-child(5) { grid-area: 2 / 1; --gema: transparent; border-color: #3fd8d0; }
+    .encaixes i:nth-child(6) { grid-area: 1 / 1; --gema: transparent; border-color: #ffb02e; }
     .gemas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.6rem 0 0.9rem; }
     .gemas button { background: #1a131c; border: 2px solid rgba(255, 255, 255, 0.14); border-radius: 8px; padding: 6px; cursor: pointer; }
     .gemas .icone { width: 48px; height: 48px; }
@@ -250,8 +262,22 @@
     .heroi .boneco { animation-play-state: paused; opacity: 0.75; }
     .heroi[aria-pressed="true"] { border-color: var(--amber); background: linear-gradient(135deg, rgba(40, 26, 14, 0.95), rgba(150, 72, 12, 0.75)); }
     .heroi[aria-pressed="true"] .boneco { animation-play-state: running; opacity: 1; }
-    .ficha { margin-top: 1.1rem; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1.8rem; padding: 1.6rem; }
+    .ficha { margin-top: 1.1rem; display: grid; grid-template-columns: 1.2fr 1fr 1.3fr; gap: 1.8rem; padding: 1.6rem; }
     .ficha blockquote { font-size: 1.12rem; color: var(--gold); line-height: 1.5; margin-bottom: 0.6rem; }
+
+    .card .evolucoes { list-style: none; display: grid; gap: 0.7rem; margin-top: 0.5rem; }
+    .card .evolucoes li { display: flex; align-items: center; gap: 0.9rem; padding: 0; line-height: 1.35; }
+    .card .evolucoes li::before, .card.segurados li::before { display: none; }
+    .evolucoes b, .segurados b { display: block; color: #fff8eb; }
+    .oficios { margin: 2.6rem 0 0; }
+    .segurados { margin-top: 1.1rem; }
+    .card.segurados ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 1.1rem; }
+    .card.segurados li { padding: 0; line-height: 1.4; }
+    .faces { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.3rem; }
+    .faces img { display: block; width: 100%; height: auto; aspect-ratio: 72 / 30; object-fit: cover; border-radius: 10px; }
+    .faces figcaption { margin-top: 0.5rem; color: #d3cabe; }
+    .faces b { color: #fff7ea; margin-right: 0.4rem; }
+    .capa-texto .autor { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--gold); }
 
     /* Bosque */
     .mata {
@@ -317,6 +343,8 @@
       .linha { gap: 1.1rem; }
       .linha:nth-of-type(even) > img { order: 0; }
       .ficha { gap: 1.1rem; }
+      .card.segurados ul { grid-template-columns: 1fr 1fr; }
+      .faces span { display: block; }
       .passos { grid-template-columns: minmax(0, 1fr); }
       .passos li { clip-path: none; border-radius: 10px; padding: 0.7rem 1rem; }
       .mata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -390,6 +418,7 @@
           <span class="baixar"><a href="android/quest-for-fire-android.apk" download class="btn-2">Baixar para Android</a><small data-jogo="android"></small></span>
         </div>
         <p class="nota">No celular: Android 7 ou mais novo, de 64 bits.</p>
+        <p class="autor">Criado por KNSA</p>
       </div>
     </section>
 
@@ -418,22 +447,30 @@
         <div>
           <h3>Comece pela taverna</h3>
           <p>Três heróis esperam em volta do fogo, e só um sai com você no começo. Escolha bem: quem fica para trás não espera para sempre.</p>
-          <p>Com o tempo aparece companhia, e na estrada cabem três.</p>
+          <p>Com o tempo aparece companhia, e na estrada cabem dois. Por enquanto.</p>
         </div>
       </div>
       <div class="linha">
-        <img src="img/fotos/luta-cogumelos.webp" width="1280" height="720" loading="lazy" alt="Dois heróis lutando na Terra dos Cogumelos. O Escudeiro gira a espada em chamas contra dois Esporentos.">
+        <img src="img/fotos/luta-cogumelos.webp" width="1280" height="720" loading="lazy" alt="Um Cavaleiro e um Bruxo lutando contra dois Esporentos na Terra dos Cogumelos">
         <div>
           <h3>Nove cantos e uma dúvida</h3>
           <p>Cada caçada passa por nove cantos do Bosque. Em cada um, os monstros vêm em ondas: às vezes uma, às vezes três. Depois do nono, talvez um chefe esteja esperando. Talvez não.</p>
-          <p>Ferida não fecha sozinha. Há descanso a cada três cantos, mas ele nunca cura tudo: só a cidade cura. A equipe segue caçada após caçada, até você mandar voltar. Se todos caírem, perdem parte da experiência, mas ficam com o que juntaram.</p>
+          <p>Os monstros também têm truques, e cada golpe pode carregar um de oito elementos. A carga da habilidade suprema enche conforme o que o herói faz. Se a coisa apertar, dá para fugir. Custa um pouco da experiência, e o chefe não deixa.</p>
         </div>
       </div>
       <div class="linha">
-        <img src="img/fotos/quadro.webp" width="1280" height="720" loading="lazy" alt="O quadro de missões, com bilhetes que dizem o que caçar e quanto cada pedido paga">
+        <img src="img/fotos/fogueira.webp" width="1280" height="720" loading="lazy" alt="Um Cavaleiro e uma pessoa da classe Acólito sentados em troncos, em volta da fogueira, no meio do Bosque">
+        <div>
+          <h3>Uma fogueira no caminho</h3>
+          <p>A cada três cantos o grupo acende o fogo e senta. Coma o que achou, troque o equipamento e decida: seguir ou voltar para a cidade?</p>
+          <p>O descanso nunca cura tudo. Se todos caírem, perdem parte da experiência, mas ficam com o que juntaram.</p>
+        </div>
+      </div>
+      <div class="linha">
+        <img src="img/fotos/quadro.webp" width="1280" height="720" loading="lazy" alt="O quadro de missões, com uma lista de pedidos separada em especiais, caça e entregas, e o prêmio de cada um">
         <div>
           <h3>Todo mundo precisa de alguma coisa</h3>
-          <p>A Moradora, a Anciã, os guardas, o General. Os pedidos chegam aos poucos, a cada volta à cidade, e dá para levar três de uma vez. Quem entrega vê a equipe crescer ali mesmo, na frente do quadro.</p>
+          <p>A Moradora, a Anciã, os guardas, o General. Uns pedem caça, outros só querem de volta o que perderam. Os pedidos chegam com os dias, dá para levar três de uma vez, e alguns pagam com mais do que ouro.</p>
           <p class="lagrima"><i class="icone"></i><span>Na barraca do Lojista há poções e a <strong>Lágrima de Fênix</strong>. Ainda está quente. Quem cai abre os olhos.</span></p>
         </div>
       </div>
@@ -451,21 +488,33 @@
         <ol aria-label="Fases do Bosque"><li style="--n:0">1-1</li><li style="--n:1">1-2</li><li style="--n:2">1-3</li><li style="--n:3">1-4</li><li style="--n:4">1-5</li><li style="--n:5">1-6</li><li style="--n:6">1-7</li><li>?</li></ol>
         <p>A cada fase, os mesmos rostos voltam mais fortes, e no meio do caminho aparecem outros. Outros chefes rondam o caminho, mas quem guarda a saída só espera na última. Vença e você avista a Montanha.</p>
         <p>E o Bosque? Ele muda de nome, e de humor.</p>
+        <div class="faces">
+          <figure><img class="px" src="img/fotos/bosque.png" width="72" height="48" loading="lazy" alt="Uma trilha clara entre as árvores do Bosque"><figcaption><b>Bosque</b> <span>sete fases</span></figcaption></figure>
+          <figure><img class="px" src="img/fotos/bosque-faminto.png" width="72" height="48" loading="lazy" alt="A mesma trilha, seca e avermelhada"><figcaption><b>Bosque Faminto</b> <span>dez fases, e o espólio mais raro</span></figcaption></figure>
+        </div>
       </div>
     </section>
 
     <section id="herois">
       <h2>Quem vai na frente?</h2>
-      <p class="lead">Três classes, cada uma com o seu jeito de lutar. Escolha uma para conhecer.</p>
+      <p class="lead">Todo mundo começa em uma de três classes. Do nível 5 em diante, cada uma abre caminho para outras. Escolha uma para conhecer.</p>
       <div class="grid-3" id="lista-herois">
         <button type="button" class="heroi" data-heroi="escudeiro" aria-pressed="true"><b>Escudeiro</b><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/escudeiro_1_homem.png)"></span></button>
-        <button type="button" class="heroi" data-heroi="arqueira" aria-pressed="false"><b>Arqueira</b><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/arqueiro_1_mulher.png)"></span></button>
-        <button type="button" class="heroi" data-heroi="alquimista" aria-pressed="false"><b>Alquimista</b><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/alquimista_1_homem.png)"></span></button>
+        <button type="button" class="heroi" data-heroi="arqueiro" aria-pressed="false"><b>Arqueiro</b><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/arqueiro_1_mulher.png)"></span></button>
+        <button type="button" class="heroi" data-heroi="apotecario" aria-pressed="false"><b>Apotecário</b><span class="boneco" style="--l:16;--e:7;background-image:url(img/sprites/alquimista_1_homem.png)"></span></button>
       </div>
       <div class="card ficha" aria-live="polite">
         <div><blockquote id="heroi-fala">“Escudo meu, comida sua. Eu fico na frente e não pergunto o motivo.”</blockquote><p id="heroi-jeito">Luta de perto, aguenta pancada e protege quem está atrás.</p></div>
         <div><div class="rotulo">Começa com</div><h3 id="heroi-comeco">Golpe de Escudo</h3><p id="heroi-comeco-texto">Bate com o dobro da força e deixa o inimigo tonto.</p></div>
-        <div><div class="rotulo">Pode chegar a</div><h3 id="heroi-fim">Ninguém Fica para Trás</h3><p id="heroi-fim-texto">Um berro, e o grupo inteiro avança junto.</p></div>
+        <div><div class="rotulo">Pode virar</div><ul class="evolucoes" id="heroi-vira"></ul></div>
+      </div>
+      <div class="linha oficios">
+        <img src="img/fotos/classes.webp" width="1280" height="720" loading="lazy" alt="A tela de classes: os bonecos das classes em fila, com o Caçador grande no meio">
+        <div>
+          <h3>Dois ofícios, uma pessoa só</h3>
+          <p>Cada herói tem uma classe principal e pode levar uma segunda junto, com as habilidades das duas na mesma luta. Nada se perde na troca: o que ele aprendeu continua aprendido.</p>
+          <p>Alguns pares têm nome próprio. Cavaleiro com Acólito é <strong>Paladino</strong>. Cavaleiro com Bruxo é <strong>Cavaleiro Negro</strong>. Alquimista com Bruxo, <strong>Necromante</strong>. Há quinze títulos para descobrir.</p>
+        </div>
       </div>
     </section>
 
@@ -495,15 +544,16 @@
 
     <section id="espolio">
       <h2>O Bosque também veste</h2>
-      <p class="lead">Casca, raiz, espinho e folha viram armadura e arma, umas para quem luta de perto ou de arco, outras para quem mexe com magia. É raro cair uma. Escolha uma raridade e veja como cada gema ficaria.</p>
+      <p class="lead">Casca, raiz, espinho e folha viram armadura e arma, umas para quem luta de perto ou de arco, outras para quem mexe com magia. É raro cair uma, e as três raridades mais altas só existem no Bosque Faminto. Escolha uma raridade e veja como cada gema ficaria.</p>
       <div class="card espolio" id="pecas">
         <div class="botoes raridades" role="group" aria-label="Raridade">
+          <button type="button" class="btn-2" style="--r:#a8a49c" data-encaixes="0" aria-pressed="false">Bruto</button>
           <button type="button" class="btn-2" style="--r:#7fc46c" data-encaixes="1" aria-pressed="true">Plebeu</button>
           <button type="button" class="btn-2" style="--r:#6aa8ff" data-encaixes="2" aria-pressed="false">Vassalo</button>
           <button type="button" class="btn-2" style="--r:#cf8fff" data-encaixes="3" aria-pressed="false">Régio</button>
-          <button type="button" class="btn-2" style="--r:#e8b04a" data-encaixes="4" aria-pressed="false">Insepulto</button>
-          <button type="button" class="btn-2" style="--r:#9a78ff" data-encaixes="5" aria-pressed="false">Eclipse</button>
-          <button type="button" class="btn-2" style="--r:#fff0a0" data-encaixes="6" aria-pressed="false">Primeira Chama</button>
+          <button type="button" class="btn-2" style="--r:#e8b04a" data-encaixes="4" data-canto="#fff0c0" aria-pressed="false">Áureo</button>
+          <button type="button" class="btn-2" style="--r:#7a4dff" data-encaixes="5" data-canto="#ff7be0" aria-pressed="false">Eclipse</button>
+          <button type="button" class="btn-2" style="--r:#fff0a0" data-encaixes="6" data-canto="#fff" aria-pressed="false">Empíreo</button>
         </div>
         <ul class="itens">
           <li><span class="vaga"><i class="icone" style="--i:0;background-image:url(img/sprites/itens-do-bosque.png)"></i><span class="encaixes"></span></span>Fronte Esquecida<small>Elmo</small></li>
@@ -537,7 +587,7 @@
           <button type="button" data-cor="#b59348" data-frase="Não é ouro, mas chama ouro." aria-label="Pirita" aria-pressed="false"><i class="icone" style="--i:12;background-image:url(img/sprites/gemas.png)"></i></button>
           <button type="button" data-cor="#f3d9ee" data-frase="O dono anterior perdeu tudo, menos ela." aria-label="Opala da Sorte" aria-pressed="false"><i class="icone" style="--i:13;background-image:url(img/sprites/gemas.png)"></i></button>
         </div>
-        <p id="gema-texto" aria-live="polite">Uma peça plebeia tem um encaixe só, e as mais raras têm até seis. Prender uma gema é trabalho de ferreiro.</p>
+        <p id="gema-texto" aria-live="polite">Uma peça bruta não tem encaixe, e a mais rara tem seis. Quatro são de gemas. Os outros dois, um turquesa e um laranja, ninguém soube explicar.</p>
       </div>
     </section>
 
@@ -560,6 +610,11 @@
           <button type="button" data-frase="Quem a viu de perto não contou." aria-pressed="false"><i class="icone" style="--i:11"></i><b>Meia-Noite</b><small>Adaga</small></button>
         </div>
         <p id="arma-texto" aria-live="polite">Cada uma já foi de alguém.</p>
+      </div>
+      <div class="card segurados">
+        <h3>E na outra mão?</h3>
+        <p>Cada herói carrega um objeto só dele, e pode trocar por outro que achar. Ninguém explica direito o que eles fazem.</p>
+        <ul><li><b>Moeda do Barqueiro</b>Paga a viagem de volta.</li><li><b>Cantil do Morto</b>Sobrou um gole. Ele não vai precisar.</li><li><b>Boneca de Trapo</b>O cabelo é de alguém.</li><li><b>Concha Surda</b>Encoste no ouvido. Alguém ainda se afoga.</li></ul>
       </div>
     </section>
 
@@ -602,22 +657,22 @@
       <div class="grid-3">
         <div class="card"><h3>Já dá para jogar</h3><ul>
           <li>O Bosque inteiro, e a versão difícil dele</li>
-          <li>Cidade com loja, moradores e quase 20 missões</li>
-          <li>3 classes, 34 habilidades e nível até 99</li>
-          <li>39 armas, seis raridades e 14 gemas</li>
-          <li>Windows e Android</li>
+          <li>Cidade com loja, moradores e 20 missões</li>
+          <li>9 classes, 75 habilidades e nível até 99</li>
+          <li>39 armas, sete raridades e 14 gemas</li>
+          <li>Windows, com teclado ou controle, e Android</li>
         </ul></div>
         <div class="card"><h3>Em ajuste agora</h3><ul>
-          <li>Força dos monstros em cada fase</li>
+          <li>Força das classes novas e dos monstros</li>
           <li>A chance de cair cada peça</li>
-          <li>Janelas do jogo num estilo só</li>
+          <li>Os retratos das classes novas</li>
           <li>Toque na tela do celular</li>
         </ul></div>
         <div class="card depois"><h3>Mais para a frente</h3><ul>
           <li>Três novos lugares de caça, a começar pela Montanha</li>
           <li>O terceiro herói do grupo</li>
           <li>A volta do Ferreiro, com a forja e os encaixes de gemas</li>
-          <li>Novas classes</li>
+          <li>Mais oito classes</li>
           <li>O nível 100, trancado por uma história</li>
         </ul></div>
       </div>
@@ -644,7 +699,7 @@
   </main>
 
   <footer>
-    <p><strong>Quest for Fire</strong>, em desenvolvimento · Dezembro de 2026</p>
+    <p><strong>Quest for Fire</strong>, criado por KNSA · em desenvolvimento · Dezembro de 2026</p>
     <p>Com arte de Aleksandr Makarov (<a href="https://www.patreon.com/iknowkingrabbit">@IknowKingRabbit</a>) e <a href="https://franuka.itch.io/">Franuka</a> (CC BY 4.0) em parte do cenário e dos ícones do jogo.</p>
   </footer>
 
@@ -701,21 +756,30 @@
       // Heróis
       const HEROIS = {
         escudeiro: ['“Escudo meu, comida sua. Eu fico na frente e não pergunto o motivo.”', 'Luta de perto, aguenta pancada e protege quem está atrás.',
-          'Golpe de Escudo', 'Bate com o dobro da força e deixa o inimigo tonto.', 'Ninguém Fica para Trás', 'Um berro, e o grupo inteiro avança junto.'],
-        arqueira: ['“Acerto de longe e corro bem. Quem me contratou antes só reclamou da segunda parte.”', 'Demora para preparar a flecha, mas cada tiro pesa.',
-          'Tiro Certeiro', 'Uma flecha com o dobro da força, que quase não erra.', 'Aljava Vazia', 'Atira tudo o que tem: oito flechas seguidas.'],
-        alquimista: ['“Curo, queimo e às vezes confundo os frascos. Por esse preço, é uma pechincha.”', 'Lança magia de longe e muda a luta para o grupo todo.',
-          'Frasco de Veneno', 'Quebra um frasco no meio dos inimigos e envenena todos.', 'Acorda-Defunto', 'Um cheiro tão forte que levanta até quem já caiu.']
+          'Golpe de Escudo', 'Bate com o dobro da força e deixa o inimigo tonto.',
+          [['cavaleiro_1_mulher', 'Cavaleiro', 'Protege o grupo e bate com peso.']]],
+        arqueiro: ['“Acerto de longe e corro bem. Quem me contratou antes só reclamou da segunda parte.”', 'Demora para preparar a flecha, mas cada tiro pesa.',
+          'Tiro Certeiro', 'Uma flecha com o dobro da força, que quase não erra.',
+          [['cacador_1_homem', 'Caçador', 'Marca a presa e espera a hora do último tiro.'], ['ladrao_1_mulher', 'Ladrão', 'Rouba moedas, engana e escapa.']]],
+        apotecario: ['“Curo, queimo e às vezes confundo os frascos. Por esse preço, é uma pechincha.”', 'Lança magia de longe e muda a luta para o grupo todo.',
+          'Frasco de Veneno', 'Quebra um frasco no meio dos inimigos e envenena todos.',
+          [['mestre_alquimista_1_homem', 'Alquimista', 'Venenos e explosões.'], ['bruxo_1_homem', 'Bruxo', 'Magia forte, de um tipo que não se comenta.'], ['acolito_1_mulher', 'Acólito', 'Cura e não deixa ninguém para trás.']]]
       };
       const herois = document.querySelectorAll('.heroi');
       herois.forEach(function (b) {
         b.addEventListener('click', function () {
-          marcar(herois, b);
-          ['heroi-fala', 'heroi-jeito', 'heroi-comeco', 'heroi-comeco-texto', 'heroi-fim', 'heroi-fim-texto'].forEach(function (id, i) {
-            el(id).textContent = HEROIS[b.dataset.heroi][i];
-          });
+          conhecer(b);
         });
       });
+      function conhecer(b) {
+        const h = HEROIS[b.dataset.heroi];
+        marcar(herois, b);
+        ['heroi-fala', 'heroi-jeito', 'heroi-comeco', 'heroi-comeco-texto'].forEach(function (id, i) { el(id).textContent = h[i]; });
+        el('heroi-vira').innerHTML = h[4].map(function (c) {
+          return '<li><span class="boneco" style="--l:16;--e:4;background-image:url(img/sprites/' + c[0] + '.png)"></span><span><b>' + c[1] + '</b>' + c[2] + '</span></li>';
+        }).join('');
+      }
+      conhecer(herois[0]);
 
       // Monstros: o tamanho do quadro vem da própria folha
       const mata = el('mata');
@@ -744,11 +808,12 @@
       function vestirPecas(b) {
         marcar(raridades, b);
         pecas.style.setProperty('--cor', b.style.getPropertyValue('--r'));
-        pecas.style.setProperty('--canto', b.dataset.encaixes === '6' ? '#fff' : 'transparent');
+        pecas.classList.toggle('empireo', b.dataset.encaixes === '6');
+        pecas.style.setProperty('--canto', b.dataset.canto || 'transparent');
         pecas.querySelectorAll('.encaixes').forEach(function (e) { e.innerHTML = '<i></i>'.repeat(b.dataset.encaixes); });
       }
       raridades.forEach(function (b) { b.addEventListener('click', function () { vestirPecas(b); }); });
-      vestirPecas(raridades[0]);
+      vestirPecas(raridades[1]);
 
       const armas = document.querySelectorAll('#arsenal button');
       armas.forEach(function (b) {
